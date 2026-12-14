@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,77 +10,81 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23b32d22'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='26' fill='%23fbf8f1'%3E%D0%A0%D0%9A%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='26' fill='%23eaf2ff'%3E%D0%A0%D0%9A%3C/text%3E%3C/svg%3E">
 <style>
 :root,
-[data-theme="light"] {
-  --bg: #f5efe3;
-  --bg-elev: #fbf8f1;
-  --bg-card: #fffdf8;
-  --bg-input: #f0e8d7;
-  --bg-muted: #ebe1ce;
-  --text: #1a1714;
-  --text-muted: #5b5145;
-  --text-dim: #8a7d6c;
-  --border: #ddd0ba;
-  --border-strong: #bfad90;
-  --accent: #b32d22;
-  --accent-hover: #962218;
-  --accent-soft: rgba(179, 45, 34, 0.10);
-  --accent-border: rgba(179, 45, 34, 0.34);
-  --cobalt: #1b467a;
-  --cobalt-soft: rgba(27, 70, 122, 0.10);
-  --cobalt-border: rgba(27, 70, 122, 0.32);
-  --green: #17603f;
-  --green-bg: rgba(23, 96, 63, 0.09);
-  --green-border: rgba(23, 96, 63, 0.34);
-  --red: #b32d22;
-  --red-bg: rgba(179, 45, 34, 0.09);
-  --red-border: rgba(179, 45, 34, 0.35);
-  --yellow: #9a5708;
-  --yellow-bg: rgba(154, 87, 8, 0.11);
-  --yellow-border: rgba(154, 87, 8, 0.36);
-  --gold: #c78b18;
-  --shadow: 0 10px 28px rgba(42, 30, 16, 0.08);
-  --shadow-card: 0 2px 8px rgba(42, 30, 16, 0.05);
+[data-theme="dark"] {
+  --bg: #081221;
+  --bg-elev: #0d1b31;
+  --bg-card: #122440;
+  --bg-input: #091526;
+  --bg-muted: #182e52;
+  --text: #eaf2ff;
+  --text-muted: #98b1d6;
+  --text-dim: #6883ab;
+  --border: #1e365c;
+  --border-strong: #2d4d80;
+  --accent: #38bdf8;
+  --accent-solid: #1d64d8;
+  --accent-hover: #2563eb;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-border: rgba(56, 189, 248, 0.38);
+  --cobalt: #60a5fa;
+  --cobalt-solid: #1e5bbf;
+  --cobalt-soft: rgba(96, 165, 250, 0.15);
+  --cobalt-border: rgba(96, 165, 250, 0.38);
+  --green: #34d399;
+  --green-solid: #0f7a53;
+  --green-bg: rgba(52, 211, 153, 0.12);
+  --green-border: rgba(52, 211, 153, 0.36);
+  --red: #fb6376;
+  --red-bg: rgba(251, 99, 118, 0.13);
+  --red-border: rgba(251, 99, 118, 0.38);
+  --yellow: #f5b841;
+  --yellow-bg: rgba(245, 184, 65, 0.13);
+  --yellow-border: rgba(245, 184, 65, 0.38);
+  --gold: #fbbf24;
+  --shadow: 0 14px 36px rgba(2, 8, 20, 0.55);
+  --shadow-card: 0 4px 14px rgba(2, 8, 20, 0.35);
   --radius: 6px;
-  --grid-ink: rgba(78, 59, 34, 0.055);
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Golos Text", "PT Sans", "Trebuchet MS", sans-serif;
   --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
 }
 
-[data-theme="dark"] {
-  --bg: #121110;
-  --bg-elev: #1b1917;
-  --bg-card: #221f1c;
-  --bg-input: #161412;
-  --bg-muted: #292521;
-  --text: #f0e9dc;
-  --text-muted: #b0a493;
-  --text-dim: #7c7163;
-  --border: #332e28;
-  --border-strong: #4d443b;
-  --accent: #e05646;
-  --accent-hover: #f06b5b;
-  --accent-soft: rgba(224, 86, 70, 0.15);
-  --accent-border: rgba(224, 86, 70, 0.38);
-  --cobalt: #70a7eb;
-  --cobalt-soft: rgba(112, 167, 235, 0.13);
-  --cobalt-border: rgba(112, 167, 235, 0.35);
-  --green: #45b884;
-  --green-bg: rgba(69, 184, 132, 0.12);
-  --green-border: rgba(69, 184, 132, 0.38);
-  --red: #e05646;
-  --red-bg: rgba(224, 86, 70, 0.12);
-  --red-border: rgba(224, 86, 70, 0.38);
-  --yellow: #e4a33a;
-  --yellow-bg: rgba(228, 163, 58, 0.13);
-  --yellow-border: rgba(228, 163, 58, 0.38);
-  --gold: #ebb244;
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.3);
-  --grid-ink: rgba(240, 233, 220, 0.035);
+[data-theme="light"] {
+  --bg: #f3f6fb;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #e9eef6;
+  --bg-muted: #e2e8f3;
+  --text: #132033;
+  --text-muted: #4b5d78;
+  --text-dim: #798aa3;
+  --border: #d4dfee;
+  --border-strong: #b4c5de;
+  --accent: #1d4ed8;
+  --accent-solid: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: rgba(29, 78, 216, 0.10);
+  --accent-border: rgba(29, 78, 216, 0.34);
+  --cobalt: #0284c7;
+  --cobalt-solid: #0369a1;
+  --cobalt-soft: rgba(2, 132, 199, 0.10);
+  --cobalt-border: rgba(2, 132, 199, 0.34);
+  --green: #157347;
+  --green-solid: #157347;
+  --green-bg: rgba(21, 115, 71, 0.09);
+  --green-border: rgba(21, 115, 71, 0.34);
+  --red: #c82333;
+  --red-bg: rgba(200, 35, 51, 0.09);
+  --red-border: rgba(200, 35, 51, 0.34);
+  --yellow: #b45309;
+  --yellow-bg: rgba(180, 83, 9, 0.10);
+  --yellow-border: rgba(180, 83, 9, 0.35);
+  --gold: #d97706;
+  --shadow: 0 10px 28px rgba(15, 35, 70, 0.09);
+  --shadow-card: 0 2px 8px rgba(15, 35, 70, 0.05);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -93,7 +97,7 @@ html, body {
   background-image:
     radial-gradient(ellipse 80% 50% at 8% -10%, var(--accent-soft), transparent 60%),
     radial-gradient(ellipse 75% 45% at 94% 108%, var(--cobalt-soft), transparent 58%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M28 0H0v28' fill='none' stroke='%23887455' stroke-opacity='0.065' stroke-width='1'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M28 0H0v28' fill='none' stroke='%2360a5fa' stroke-opacity='0.055' stroke-width='1'/%3E%3C/svg%3E");
   background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-sans);
@@ -211,25 +215,38 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 .btn:hover { border-color: var(--accent); background: var(--accent-soft); }
 .btn:active { transform: translateY(1px); }
 .btn.active {
-  background: var(--accent);
+  background: var(--accent-solid);
   border-color: var(--accent);
-  color: #fffdf8;
+  color: #f8fbff;
 }
 .btn-cobalt.active, .btn-cobalt:hover {
   border-color: var(--cobalt);
-  background: var(--cobalt);
-  color: #fffdf8;
+  background: var(--cobalt-solid);
+  color: #f8fbff;
 }
 .btn-sm { padding: 3px 9px; font-size: 12px; }
 .btn-autofix {
-  background: var(--green);
+  background: var(--green-solid);
   border-color: var(--green);
-  color: #fffdf8;
+  color: #f8fbff;
   font-weight: 700;
 }
 .btn-autofix:hover {
-  background: #124b31;
-  border-color: #124b31;
+  background: #149666;
+  border-color: var(--green);
+}
+.btn-toolbar-fix {
+  opacity: 0.55;
+}
+.btn-toolbar-fix.ready {
+  opacity: 1;
+  background: var(--green-solid);
+  border-color: var(--green);
+  color: #f8fbff;
+}
+.btn-toolbar-fix.ready:hover {
+  background: #149666;
+  border-color: var(--green);
 }
 
 /* SEARCH & FILTERS */
@@ -322,13 +339,13 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 }
 .vbtn.pill-new.active {
   border-color: var(--cobalt);
-  background: var(--cobalt);
-  color: #fffdf8;
+  background: var(--cobalt-solid);
+  color: #f8fbff;
 }
 .vbtn.pill-fav.active {
   border-color: var(--gold);
-  background: rgba(199, 139, 24, 0.16);
-  color: var(--yellow);
+  background: rgba(251, 191, 36, 0.16);
+  color: var(--gold);
 }
 .pill-cnt {
   font-family: var(--font-mono);
@@ -360,9 +377,9 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 }
 .ctab:hover { border-color: var(--border-strong); color: var(--text); }
 .ctab.active {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg-card);
+  background: var(--accent-solid);
+  border-color: var(--accent);
+  color: #f8fbff;
   font-weight: 600;
 }
 .ctab .cnt {
@@ -577,6 +594,11 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   font-size: 11.5px;
   color: var(--text-muted);
 }
+.autofix-hint {
+  font-size: 11.2px;
+  color: var(--text-dim);
+  line-height: 1.35;
+}
 
 .linter-results { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
 .lint-ok {
@@ -743,9 +765,9 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   color: var(--text-muted);
 }
 .gtab.active {
-  background: var(--cobalt);
+  background: var(--cobalt-solid);
   border-color: var(--cobalt);
-  color: #fffdf8;
+  color: #f8fbff;
 }
 .glossary-grid {
   display: grid;
@@ -903,8 +925,8 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   letter-spacing: 0.03em;
   padding: 1px 6px;
   border-radius: 3px;
-  background: var(--cobalt);
-  color: #fffdf8;
+  background: var(--cobalt-solid);
+  color: #f8fbff;
 }
 .card-tools {
   display: flex;
@@ -1036,8 +1058,8 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   position: fixed;
   bottom: 18px;
   right: 18px;
-  background: var(--text);
-  color: var(--bg-card);
+  background: var(--accent-solid);
+  color: #f8fbff;
   border: 1px solid var(--accent);
   padding: 9px 14px;
   border-radius: var(--radius);
@@ -1066,7 +1088,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
         <button class="btn active" id="btnToggleLinter" type="button">⚡ Чекер тегов</button>
         <button class="btn btn-cobalt" id="btnToggleGlossary" type="button">📚 Словари</button>
         <button class="btn" id="btnToggleTables" type="button">📋 Таблицы</button>
-        <button class="btn" id="btnTheme" type="button">🌙 Ночной архив</button>
+        <button class="btn" id="btnTheme" type="button">☀️ Светлая</button>
       </div>
     </div>
     <div class="search-row">
@@ -1110,7 +1132,8 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
         <button class="btn btn-sm" type="button" data-sample="dirty2">❌ Неоднозначные (подсказки)</button>
         <button class="btn btn-sm" type="button" data-sample="gibberish">❌ Бессмыслица / Не берём</button>
       </div>
-      <div style="display:flex;gap:6px;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-toolbar-fix" id="btnToolbarAutofix" type="button" disabled title="Автоматически починить однозначные ошибки">✨ Исправить</button>
         <button class="btn btn-sm" id="btnLintCopy" type="button">Копировать</button>
         <button class="btn btn-sm" id="btnLintClear" type="button">Очистить</button>
       </div>
@@ -1122,6 +1145,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
       </div>
       <div class="autofix-preview" id="autofixPreview"></div>
       <div class="autofix-changes" id="autofixChanges"></div>
+      <div class="autofix-hint">Исправит однозначные ошибки (пробелы, регистр, сокращения, дубли, слова-паразиты). Неоднозначные теги (род войск, вид папоротника и т.п.) выбирай кнопками «Подставить» ниже.</div>
     </div>
     <div class="linter-results" id="lintResults"></div>
     <div class="history-strip" id="historyStrip">
@@ -4570,17 +4594,26 @@ function autoFixTags(raw) {
     changes.add("пробел после запятой");
   }
 
-  let rawTags = splitTagsSmart(s).map(t => t.trim()).filter(Boolean);
-  const expanded = [];
-
-  for (let tag of rawTags) {
-    const before = tag;
-    const mSplit = tag.match(/^((?:тепловоз|электровоз|электропоезд|поезд|локомотив|самол[её]т|автобус|трамвай|вагон)\s+[^,«"]+?)\s+с\s+((?:фирменн|ливре|служебн|оформлени).*)$/i);
+  const preSplit = [];
+  for (const t of splitTagsSmart(s).map(x => x.trim()).filter(Boolean)) {
+    const mSplit = t.match(/^((?:тепловоз|электровоз|электропоезд|поезд|локомотив|самол[её]т|автобус|трамвай|вагон)\s+[^,«"]+?)\s+с\s+((?:фирменн|ливре|служебн|оформлени|цветографическ).*)$/i);
     if (mSplit) {
-      expanded.push(mSplit[1].trim(), mSplit[2].trim());
+      let second = mSplit[2].trim()
+        .replace(/^фирменным\s+оформлением/i, "фирменное оформление")
+        .replace(/^служебным\s+оформлением/i, "служебное оформление")
+        .replace(/^ливреей/i, "ливрея")
+        .replace(/^оформлением/i, "оформление")
+        .replace(/^цветографической\s+схемой/i, "цветографическая схема");
+      preSplit.push(mSplit[1].trim(), second);
       changes.add("разделено «с оформлением» через запятую");
-      continue;
+    } else {
+      preSplit.push(t);
     }
+  }
+
+  const expanded = [];
+  for (let tag of preSplit) {
+    const before = tag;
 
     tag = transformOutsideQuotes(tag, seg => {
       let r = seg;
@@ -4600,6 +4633,7 @@ function autoFixTags(raw) {
       r = r.replace(/в\s+городе\s+Пушкине\s+(Московск)/gi, (m, p1) => { changes.add("Пушкине -> Пушкино"); return `в городе Пушкино ${p1}`; });
       r = r.replace(/в\s+(селе|деревне|пос[её]лке)\s+(Заречн|Давыдовск|Мирн|Красн)ом(?=$|\s)/gi, (m, p1, p2) => { changes.add("склонение топонима на -ое"); return `в ${p1} ${p2}ое`; });
       r = r.replace(OBL_DUP_RE, (m, city) => { changes.add("убрано дублирование области"); return `в городе ${city}`; });
+      r = r.replace(/(в\s+(?:городе|селе|деревне|пос[её]лке)\s+[А-ЯЁ][а-яё-]+)\s+\1/gi, (m, loc) => { changes.add("убран повтор локации"); return loc; });
       r = r.replace(/(^|\s)(?:постоянного|переменного)\s+тока(?=$|\s)/gi, () => { changes.add("убран род тока"); return ""; });
       r = r.replace(/(^|\s)под\s+названием(?=$|\s)/gi, (m, p1) => { changes.add("убрано «под названием»"); return p1; });
       r = r.replace(/(^|\s)работы\s+(художни(?:ка|цы))(?=$|\s)/gi, (m, p1, p2) => { changes.add("убрано «работы»"); return `${p1}${p2}`; });
@@ -4616,7 +4650,16 @@ function autoFixTags(raw) {
       changes.add("убран бортовой номер поезда");
     }
     tag = tag.replace(/традиционн\S*\s+блюд\S*\s+(?:[а-яё-]+\s+)?кухни\s*/gi, () => { changes.add("убрано «традиционное блюдо кухни»"); return ""; });
-    tag = tag.replace(/^(?:руин[аы]|разрушенн\S+|разбит\S+)\s+(церкв|храм|собор|здани|усадьб|завод|монастыр)/i, (m, p1) => { changes.add("убрано «руины/разрушенная»"); return p1; });
+    const RUINS_NOUN_MAP = {
+      "церкви": "церковь", "храма": "храм", "собора": "собор",
+      "здания": "здание", "усадьбы": "усадьба", "завода": "завод", "монастыря": "монастырь",
+      "церковь": "церковь", "храм": "храм", "собор": "собор", "здание": "здание",
+      "усадьба": "усадьба", "завод": "завод", "монастырь": "монастырь"
+    };
+    tag = tag.replace(/^(?:руин[аы]|разрушенн\S+|разбит\S+)\s+(церкв[иь]|храм[а]?|собор[а]?|здани[яе]|усадьб[ыа]|завод[а]?|монастыр[яь])(?=$|\s)/i, (m, noun) => {
+      changes.add("убрано «руины/разрушенная»");
+      return RUINS_NOUN_MAP[noun.toLowerCase()] || noun;
+    });
     tag = tag.replace(/^животное\s+/i, () => { changes.add("убрано «животное»"); return ""; });
     tag = tag.replace(/^насекомое\s+(бабочк|жук|комар|мух|стрекоз|пчел|шмел|ос[аы]|мурав|кузнечик|паук|улитк)/i, (m, p1) => { changes.add("убрано «насекомое»"); return p1; });
     tag = tag.replace(/^гриб\s+(белый\s+гриб)/i, (m, p1) => { changes.add("убрана тавтология «гриб»"); return p1; });
@@ -4668,7 +4711,7 @@ function autoFixTags(raw) {
 // === СОСТОЯНИЕ И ХРАНИЛИЩЕ ===
 const STORAGE_FAVS = "rkk_favs";
 const STORAGE_HIST = "rkk_history";
-const STORAGE_THEME = "rkk_theme";
+const STORAGE_THEME = "rkk_theme_navy";
 
 function loadJson(key, fallback) {
   try {
@@ -4705,6 +4748,7 @@ const elLintInlineTokens = document.getElementById("lintInlineTokens");
 const elAutofixBanner = document.getElementById("autofixBanner");
 const elAutofixPreview = document.getElementById("autofixPreview");
 const elAutofixChanges = document.getElementById("autofixChanges");
+const elBtnToolbarAutofix = document.getElementById("btnToolbarAutofix");
 const elLintResults = document.getElementById("lintResults");
 const elHistoryStrip = document.getElementById("historyStrip");
 const elHistoryList = document.getElementById("historyList");
@@ -4896,6 +4940,11 @@ function renderLinter() {
   if (res.empty) {
     elLintInlineWrap.classList.remove("has-content");
     elAutofixBanner.classList.remove("show");
+    if (elBtnToolbarAutofix) {
+      elBtnToolbarAutofix.classList.remove("ready");
+      elBtnToolbarAutofix.disabled = true;
+      elBtnToolbarAutofix.textContent = "✨ Исправить";
+    }
     elLintResults.innerHTML = "";
     lastAutoFix = null;
     return;
@@ -4918,9 +4967,19 @@ function renderLinter() {
     elAutofixBanner.classList.add("show");
     elAutofixPreview.textContent = af.fixed;
     elAutofixChanges.textContent = af.changes.length ? "Будет исправлено: " + af.changes.join(", ") : "Привести строку к единому формату";
+    if (elBtnToolbarAutofix) {
+      elBtnToolbarAutofix.disabled = false;
+      elBtnToolbarAutofix.classList.add("ready");
+      elBtnToolbarAutofix.textContent = af.changes.length ? `✨ Исправить (${af.changes.length})` : "✨ Исправить";
+    }
   } else {
     lastAutoFix = null;
     elAutofixBanner.classList.remove("show");
+    if (elBtnToolbarAutofix) {
+      elBtnToolbarAutofix.disabled = true;
+      elBtnToolbarAutofix.classList.remove("ready");
+      elBtnToolbarAutofix.textContent = "✨ Исправить";
+    }
   }
 
   if (!res.issues.length) {
@@ -5108,13 +5167,15 @@ elLintResults.addEventListener("click", e => {
   }
 });
 
-document.getElementById("btnApplyAutofix").addEventListener("click", () => {
+function applyAutoFixAction() {
   if (!lastAutoFix) return;
   elLintInput.value = lastAutoFix;
   renderLinter();
   pushHistory(elLintInput.value);
   showToast("Автоисправление применено ✨");
-});
+}
+document.getElementById("btnApplyAutofix").addEventListener("click", applyAutoFixAction);
+if (elBtnToolbarAutofix) elBtnToolbarAutofix.addEventListener("click", applyAutoFixAction);
 
 let histDebounce = null;
 elLintInput.addEventListener("input", () => {
@@ -5212,17 +5273,17 @@ document.getElementById("btnLintCopy").addEventListener("click", () => {
 const btnTheme = document.getElementById("btnTheme");
 function applyTheme(t) {
   document.documentElement.setAttribute("data-theme", t);
-  btnTheme.textContent = t === "light" ? "🌙 Ночной архив" : "☀️ Дневной лист";
+  btnTheme.textContent = t === "dark" ? "☀️ Светлая" : "🌙 Тёмно-синяя";
   try { localStorage.setItem(STORAGE_THEME, t); } catch {}
 }
 btnTheme.addEventListener("click", () => {
-  const cur = document.documentElement.getAttribute("data-theme") || "light";
-  applyTheme(cur === "light" ? "dark" : "light");
+  const cur = document.documentElement.getAttribute("data-theme") || "dark";
+  applyTheme(cur === "dark" ? "light" : "dark");
 });
 try {
   const savedTheme = localStorage.getItem(STORAGE_THEME);
-  applyTheme(savedTheme === "dark" ? "dark" : "light");
-} catch { applyTheme("light"); }
+  applyTheme(savedTheme === "light" ? "light" : "dark");
+} catch { applyTheme("dark"); }
 
 document.addEventListener("keydown", e => {
   if ((e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
