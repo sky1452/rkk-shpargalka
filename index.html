@@ -3,88 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TagMe РКК · Атлас-справочник и чекер тегов (14.12.2026)</title>
+<title>TagMe РКК · Шпаргалка и чекер тегов (14.12.2026)</title>
 <meta name="description" content="Актуальный справочник и чекер тегов по проекту TagMe РКК: 139 правил, автоисправление, подсказки, словари, избранное и история проверок.">
-<meta property="og:title" content="TagMe РКК · Атлас-справочник и чекер тегов">
+<meta property="og:title" content="TagMe РКК · Шпаргалка и чекер тегов">
 <meta property="og:description" content="139 актуальных правил РКК (до 14.12.2026), автофикс тегов, кликабельные подсказки, подсветка ошибок и словари.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='26' fill='%23eaf2ff'%3E%D0%A0%D0%9A%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='26' fill='%23eaf2ff'%3E%D0%A0%D0%9A%3C/text%3E%3C/svg%3E">
 <style>
 :root,
 [data-theme="dark"] {
-  --bg: #081221;
-  --bg-elev: #0d1b31;
-  --bg-card: #122440;
-  --bg-input: #091526;
-  --bg-muted: #182e52;
-  --text: #eaf2ff;
-  --text-muted: #98b1d6;
-  --text-dim: #6883ab;
-  --border: #1e365c;
-  --border-strong: #2d4d80;
+  --bg: #0b1426;
+  --bg-elev: #101d35;
+  --bg-card: #14233f;
+  --bg-input: #091120;
+  --bg-muted: #192b4d;
+  --text: #e6eefc;
+  --text-muted: #93a9cf;
+  --text-dim: #657da6;
+  --border: #1e3357;
+  --border-strong: #2c4775;
   --accent: #38bdf8;
   --accent-solid: #1d64d8;
   --accent-hover: #2563eb;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --accent-border: rgba(56, 189, 248, 0.38);
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-border: rgba(56, 189, 248, 0.35);
   --cobalt: #60a5fa;
   --cobalt-solid: #1e5bbf;
-  --cobalt-soft: rgba(96, 165, 250, 0.15);
-  --cobalt-border: rgba(96, 165, 250, 0.38);
+  --cobalt-soft: rgba(96, 165, 250, 0.13);
+  --cobalt-border: rgba(96, 165, 250, 0.34);
   --green: #34d399;
   --green-solid: #0f7a53;
-  --green-bg: rgba(52, 211, 153, 0.12);
-  --green-border: rgba(52, 211, 153, 0.36);
-  --red: #fb6376;
-  --red-bg: rgba(251, 99, 118, 0.13);
-  --red-border: rgba(251, 99, 118, 0.38);
-  --yellow: #f5b841;
-  --yellow-bg: rgba(245, 184, 65, 0.13);
-  --yellow-border: rgba(245, 184, 65, 0.38);
+  --green-bg: rgba(52, 211, 153, 0.10);
+  --green-border: rgba(52, 211, 153, 0.32);
+  --red: #f87171;
+  --red-solid: #b91c1c;
+  --red-bg: rgba(248, 113, 113, 0.11);
+  --red-border: rgba(248, 113, 113, 0.34);
+  --yellow: #fbbf24;
+  --yellow-bg: rgba(251, 191, 36, 0.11);
+  --yellow-border: rgba(251, 191, 36, 0.34);
   --gold: #fbbf24;
-  --shadow: 0 14px 36px rgba(2, 8, 20, 0.55);
-  --shadow-card: 0 4px 14px rgba(2, 8, 20, 0.35);
+  --shadow: 0 6px 20px rgba(3, 8, 20, 0.45);
   --radius: 6px;
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Golos Text", "PT Sans", "Trebuchet MS", sans-serif;
+  --font-sans: "Golos Text", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
 }
 
 [data-theme="light"] {
-  --bg: #f3f6fb;
+  --bg: #f4f7fb;
   --bg-elev: #ffffff;
   --bg-card: #ffffff;
-  --bg-input: #e9eef6;
-  --bg-muted: #e2e8f3;
+  --bg-input: #ebf0f7;
+  --bg-muted: #e3e9f3;
   --text: #132033;
   --text-muted: #4b5d78;
   --text-dim: #798aa3;
-  --border: #d4dfee;
-  --border-strong: #b4c5de;
+  --border: #d5e0ee;
+  --border-strong: #b6c6de;
   --accent: #1d4ed8;
   --accent-solid: #1d4ed8;
   --accent-hover: #1e40af;
-  --accent-soft: rgba(29, 78, 216, 0.10);
-  --accent-border: rgba(29, 78, 216, 0.34);
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --accent-border: rgba(29, 78, 216, 0.30);
   --cobalt: #0284c7;
   --cobalt-solid: #0369a1;
-  --cobalt-soft: rgba(2, 132, 199, 0.10);
-  --cobalt-border: rgba(2, 132, 199, 0.34);
+  --cobalt-soft: rgba(2, 132, 199, 0.09);
+  --cobalt-border: rgba(2, 132, 199, 0.30);
   --green: #157347;
   --green-solid: #157347;
-  --green-bg: rgba(21, 115, 71, 0.09);
-  --green-border: rgba(21, 115, 71, 0.34);
+  --green-bg: rgba(21, 115, 71, 0.08);
+  --green-border: rgba(21, 115, 71, 0.30);
   --red: #c82333;
-  --red-bg: rgba(200, 35, 51, 0.09);
-  --red-border: rgba(200, 35, 51, 0.34);
+  --red-solid: #c82333;
+  --red-bg: rgba(200, 35, 51, 0.08);
+  --red-border: rgba(200, 35, 51, 0.30);
   --yellow: #b45309;
-  --yellow-bg: rgba(180, 83, 9, 0.10);
-  --yellow-border: rgba(180, 83, 9, 0.35);
+  --yellow-bg: rgba(180, 83, 9, 0.09);
+  --yellow-border: rgba(180, 83, 9, 0.30);
   --gold: #d97706;
-  --shadow: 0 10px 28px rgba(15, 35, 70, 0.09);
-  --shadow-card: 0 2px 8px rgba(15, 35, 70, 0.05);
+  --shadow: 0 4px 14px rgba(15, 35, 70, 0.07);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -93,66 +92,43 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 8% -10%, var(--accent-soft), transparent 60%),
-    radial-gradient(ellipse 75% 45% at 94% 108%, var(--cobalt-soft), transparent 58%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M28 0H0v28' fill='none' stroke='%2360a5fa' stroke-opacity='0.055' stroke-width='1'/%3E%3C/svg%3E");
-  background-attachment: fixed;
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
 }
 
 button, input, textarea { font: inherit; color: inherit; }
 code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
+.ico { width: 14px; height: 14px; display: inline-block; vertical-align: -2px; flex-shrink: 0; }
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.dot-take { background: var(--green); }
+.dot-broken { background: var(--red); }
+.dot-nuance { background: var(--yellow); }
 
-@keyframes folioReveal {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes panelSlide {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes starPop {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.38) rotate(-10deg); }
-  100% { transform: scale(1); }
-}
 @keyframes targetPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(179, 45, 34, 0); }
-  25%, 70% { box-shadow: 0 0 0 4px var(--accent-border), 0 12px 30px var(--accent-soft); }
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  30%, 70% { box-shadow: 0 0 0 3px var(--accent-border); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.001ms !important;
-  }
-}
-
-/* TOPBAR / MASTHEAD */
+/* TOPBAR */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 60;
   background: var(--bg-elev);
-  border-top: 3px solid var(--accent);
   border-bottom: 1px solid var(--border-strong);
   box-shadow: var(--shadow);
-  animation: folioReveal 0.35s ease-out both;
 }
 .topbar-inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 10px 16px 11px;
+  padding: 10px 16px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 .header-row {
   display: flex;
@@ -168,28 +144,15 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   flex-wrap: wrap;
 }
 .brand-title {
-  font-family: var(--font-display);
-  font-size: 25px;
+  font-size: 17px;
   font-weight: 700;
-  line-height: 1.05;
   letter-spacing: -0.01em;
   color: var(--text);
 }
-.brand-title em {
-  font-style: italic;
-  color: var(--accent);
-}
-.brand-stamp {
+.brand-meta {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  border-radius: 3px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--accent-border);
+  font-size: 11.5px;
+  color: var(--text-dim);
 }
 .header-actions {
   display: flex;
@@ -202,7 +165,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   border: 1px solid var(--border-strong);
   background: var(--bg-card);
   color: var(--text);
-  padding: 5px 11px;
+  padding: 5px 10px;
   border-radius: var(--radius);
   cursor: pointer;
   font-size: 12.5px;
@@ -210,33 +173,25 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  transition: background 0.14s, border-color 0.14s, transform 0.1s;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
 }
-.btn:hover { border-color: var(--accent); background: var(--accent-soft); }
-.btn:active { transform: translateY(1px); }
+.btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.btn:disabled { cursor: default; opacity: 0.45; }
 .btn.active {
   background: var(--accent-solid);
-  border-color: var(--accent);
+  border-color: var(--accent-solid);
   color: #f8fbff;
 }
-.btn-cobalt.active, .btn-cobalt:hover {
-  border-color: var(--cobalt);
-  background: var(--cobalt-solid);
-  color: #f8fbff;
-}
-.btn-sm { padding: 3px 9px; font-size: 12px; }
+.btn-sm { padding: 4px 9px; font-size: 12px; }
+
 .btn-autofix {
   background: var(--green-solid);
   border-color: var(--green);
   color: #f8fbff;
-  font-weight: 700;
 }
-.btn-autofix:hover {
+.btn-autofix:hover:not(:disabled) {
   background: #149666;
   border-color: var(--green);
-}
-.btn-toolbar-fix {
-  opacity: 0.55;
 }
 .btn-toolbar-fix.ready {
   opacity: 1;
@@ -247,6 +202,17 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 .btn-toolbar-fix.ready:hover {
   background: #149666;
   border-color: var(--green);
+}
+.btn-strip-bt.ready {
+  opacity: 1;
+  background: var(--red-bg);
+  border-color: var(--red-border);
+  color: var(--red);
+}
+.btn-strip-bt.ready:hover {
+  background: var(--red-solid);
+  border-color: var(--red-solid);
+  color: #fff;
 }
 
 /* SEARCH & FILTERS */
@@ -262,13 +228,13 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 }
 .search-input {
   width: 100%;
-  padding: 8px 66px 8px 34px;
+  padding: 7px 64px 7px 32px;
   border-radius: var(--radius);
   border: 1px solid var(--border-strong);
   background: var(--bg-input);
   outline: none;
   font-size: 13.5px;
-  transition: border-color 0.14s, background 0.14s;
+  transition: border-color 0.12s, background 0.12s;
 }
 .search-input:focus {
   border-color: var(--accent);
@@ -276,12 +242,12 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 }
 .search-icon {
   position: absolute;
-  left: 11px;
+  left: 10px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--text-dim);
   pointer-events: none;
-  font-size: 13px;
+  display: flex;
 }
 .search-clear {
   position: absolute;
@@ -328,8 +294,8 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  transition: all 0.12s;
+  gap: 5px;
+  transition: border-color 0.12s, background 0.12s;
 }
 .vbtn:hover { border-color: var(--accent); }
 .vbtn.active {
@@ -344,13 +310,13 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 }
 .vbtn.pill-fav.active {
   border-color: var(--gold);
-  background: rgba(251, 191, 36, 0.16);
+  background: rgba(251, 191, 36, 0.15);
   color: var(--gold);
 }
 .pill-cnt {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  opacity: 0.85;
+  opacity: 0.82;
 }
 
 .cat-tabs {
@@ -364,7 +330,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   flex: 0 0 auto;
   border: 1px solid var(--border);
   background: var(--bg-card);
-  padding: 4px 10px;
+  padding: 4px 9px;
   border-radius: 4px;
   cursor: pointer;
   font-size: 12px;
@@ -373,12 +339,12 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   align-items: center;
   gap: 5px;
   white-space: nowrap;
-  transition: all 0.12s;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
 }
 .ctab:hover { border-color: var(--border-strong); color: var(--text); }
 .ctab.active {
   background: var(--accent-solid);
-  border-color: var(--accent);
+  border-color: var(--accent-solid);
   color: #f8fbff;
   font-weight: 600;
 }
@@ -386,36 +352,29 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   font-family: var(--font-mono);
   font-size: 10.5px;
   opacity: 0.8;
-  padding: 0 5px;
+  padding: 0 4px;
   border-radius: 3px;
-  background: rgba(128, 128, 128, 0.15);
+  background: rgba(128, 128, 128, 0.16);
 }
 
-/* MAIN LAYOUT */
+/* CONTAINER & PANELS */
 .container {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 16px 16px 56px;
+  padding: 14px 16px 48px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .panel {
   background: var(--bg-elev);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  padding: 14px 16px;
-  box-shadow: var(--shadow-card);
+  padding: 13px 15px;
   display: none;
 }
-.panel.open {
-  display: block;
-  animation: panelSlide 0.22s ease-out both;
-}
-#linterPanel.open {
-  animation: folioReveal 0.4s ease-out 0.06s both;
-}
+.panel.open { display: block; }
 .panel-title {
   margin: 0 0 10px;
   display: flex;
@@ -424,30 +383,26 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   gap: 10px;
   flex-wrap: wrap;
   border-bottom: 1px solid var(--border);
-  padding-bottom: 8px;
+  padding-bottom: 7px;
 }
 .panel-heading {
-  font-family: var(--font-display);
-  font-size: 21px;
+  font-size: 15px;
   font-weight: 700;
-  line-height: 1.15;
   margin: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  color: var(--text);
 }
 .panel-sub {
   font-size: 11.5px;
-  color: var(--text-muted);
+  color: var(--text-dim);
   font-family: var(--font-mono);
 }
 
 /* LINTER */
 .linter-box textarea {
   width: 100%;
-  min-height: 76px;
+  min-height: 74px;
   resize: vertical;
-  padding: 10px 12px;
+  padding: 9px 11px;
   border-radius: var(--radius);
   border: 1px solid var(--border-strong);
   background: var(--bg-input);
@@ -455,6 +410,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.48;
+  transition: border-color 0.12s, background 0.12s;
 }
 .linter-box textarea:focus {
   border-color: var(--accent);
@@ -462,11 +418,11 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 }
 
 .lint-inline-wrap {
-  margin-top: 9px;
+  margin-top: 8px;
   padding: 8px 10px;
   border-radius: var(--radius);
-  background: var(--bg-card);
-  border: 1px dashed var(--border-strong);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
   display: none;
 }
 .lint-inline-wrap.has-content { display: block; }
@@ -477,10 +433,9 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   gap: 8px;
   font-size: 11px;
   color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   font-family: var(--font-mono);
   margin-bottom: 6px;
+  flex-wrap: wrap;
 }
 .lint-inline-tokens {
   display: flex;
@@ -492,7 +447,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 8px;
+  padding: 3px 6px 3px 8px;
   border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -500,12 +455,8 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   background: var(--bg-elev);
   max-width: 100%;
   word-break: break-word;
-  transition: transform 0.1s, box-shadow 0.12s;
 }
-.itag-num {
-  font-size: 10px;
-  opacity: 0.7;
-}
+.itag-num { font-size: 10px; opacity: 0.7; }
 .itag.ok {
   border-color: var(--green-border);
   background: var(--green-bg);
@@ -515,34 +466,44 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   border-color: var(--yellow-border);
   background: var(--yellow-bg);
   color: var(--yellow);
-  cursor: pointer;
 }
 .itag.err {
   border-color: var(--red-border);
   background: var(--red-bg);
   color: var(--red);
-  cursor: pointer;
+}
+.itag-label { cursor: pointer; }
+.itag.err .itag-label {
   text-decoration: underline wavy var(--red);
   text-underline-offset: 3px;
 }
-.itag.err:hover, .itag.warn:hover { transform: translateY(-1px); box-shadow: var(--shadow-card); }
 .itag-code {
   font-size: 10px;
   font-weight: 700;
   padding: 0 4px;
   border-radius: 3px;
-  background: var(--red);
+  background: var(--red-solid);
   color: #fff;
-  text-decoration: none;
-  display: inline-block;
 }
-.itag.warn .itag-code { background: var(--yellow); color: #fff; }
+.itag.warn .itag-code { background: var(--yellow); color: #111; }
+.itag-del {
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+  padding: 0 3px;
+  font-size: 13px;
+  line-height: 1;
+  border-radius: 3px;
+}
+.itag-del:hover { opacity: 1; background: rgba(128, 128, 128, 0.22); }
 .gmarker {
   font-family: var(--font-mono);
   font-size: 11px;
   padding: 2px 6px;
   border-radius: 3px;
-  background: var(--red);
+  background: var(--red-solid);
   color: #fff;
   font-weight: 700;
 }
@@ -552,13 +513,43 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-top: 9px;
+  margin-top: 8px;
   flex-wrap: wrap;
 }
-.linter-samples { display: flex; gap: 5px; flex-wrap: wrap; }
+.linter-samples {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.samples-lbl {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-right: 2px;
+}
+.sample-link {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+}
+.sample-link:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--bg-card);
+}
+.linter-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
 
 .autofix-banner {
-  margin-top: 10px;
+  margin-top: 9px;
   padding: 9px 11px;
   border-radius: var(--radius);
   background: var(--cobalt-soft);
@@ -585,24 +576,17 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   font-size: 12.2px;
   padding: 6px 8px;
   border-radius: 4px;
-  background: var(--bg-card);
+  background: var(--bg-input);
   border: 1px solid var(--border);
   color: var(--text);
   word-break: break-word;
 }
-.autofix-changes {
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-.autofix-hint {
-  font-size: 11.2px;
-  color: var(--text-dim);
-  line-height: 1.35;
-}
+.autofix-changes { font-size: 11.5px; color: var(--text-muted); }
+.autofix-hint { font-size: 11.2px; color: var(--text-dim); }
 
-.linter-results { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.linter-results { margin-top: 9px; display: flex; flex-direction: column; gap: 6px; }
 .lint-ok {
-  padding: 9px 11px;
+  padding: 8px 11px;
   border-radius: var(--radius);
   background: var(--green-bg);
   border: 1px solid var(--green-border);
@@ -619,15 +603,12 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   align-items: flex-start;
   gap: 9px;
   font-size: 12.8px;
-  transition: box-shadow 0.2s;
 }
 .lint-item.warn {
   background: var(--yellow-bg);
   border-color: var(--yellow-border);
 }
-.lint-item.flash {
-  box-shadow: 0 0 0 3px var(--accent-border);
-}
+.lint-item.flash { box-shadow: 0 0 0 2px var(--accent); }
 .err-code {
   flex: 0 0 auto;
   font-family: var(--font-mono);
@@ -635,11 +616,11 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 3px;
-  background: var(--red);
+  background: var(--red-solid);
   color: #fff;
   margin-top: 1px;
 }
-.lint-item.warn .err-code { background: var(--yellow); color: #fff; }
+.lint-item.warn .err-code { background: var(--yellow); color: #111; }
 .lint-fix { color: var(--text-muted); margin-top: 2px; font-size: 12px; }
 
 .suggest-chips {
@@ -649,11 +630,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   margin-top: 6px;
   align-items: center;
 }
-.suggest-lbl {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-muted);
-}
+.suggest-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); }
 .sug-chip {
   border: 1px solid var(--green-border);
   background: var(--bg-card);
@@ -664,18 +641,14 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.12s, color 0.12s;
 }
-.sug-chip:hover {
-  background: var(--green);
-  color: #fffdf8;
-}
+.sug-chip:hover { background: var(--green-solid); color: #f8fbff; }
 
-/* HISTORY STRIP */
+/* HISTORY */
 .history-strip {
-  margin-top: 10px;
-  padding-top: 9px;
-  border-top: 1px dashed var(--border-strong);
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
   display: none;
   flex-direction: column;
   gap: 6px;
@@ -688,11 +661,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   font-size: 11.5px;
   color: var(--text-muted);
 }
-.history-list {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
+.history-list { display: flex; gap: 6px; flex-wrap: wrap; }
 .hist-pill {
   display: inline-flex;
   align-items: center;
@@ -705,7 +674,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   font-size: 11.5px;
   cursor: pointer;
 }
-.hist-pill:hover { border-color: var(--accent); background: var(--accent-soft); }
+.hist-pill:hover { border-color: var(--accent); }
 .hist-text {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -713,12 +682,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   font-family: var(--font-mono);
   font-size: 11px;
 }
-.hist-badge {
-  flex: 0 0 auto;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-}
+.hist-badge { flex: 0 0 auto; font-family: var(--font-mono); font-size: 10px; font-weight: 700; }
 .hist-badge.ok { color: var(--green); }
 .hist-badge.err { color: var(--red); }
 .hist-del {
@@ -731,7 +695,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 }
 .hist-del:hover { color: var(--red); }
 
-/* GLOSSARY PANEL */
+/* GLOSSARY */
 .glossary-controls {
   display: flex;
   gap: 8px;
@@ -748,12 +712,8 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   outline: none;
   font-size: 13px;
 }
-.glossary-search:focus { border-color: var(--cobalt); background: var(--bg-card); }
-.glossary-tabs {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-}
+.glossary-search:focus { border-color: var(--accent); background: var(--bg-card); }
+.glossary-tabs { display: flex; gap: 5px; flex-wrap: wrap; }
 .gtab {
   border: 1px solid var(--border);
   background: var(--bg-card);
@@ -765,8 +725,8 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   color: var(--text-muted);
 }
 .gtab.active {
-  background: var(--cobalt-solid);
-  border-color: var(--cobalt);
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
   color: #f8fbff;
 }
 .glossary-grid {
@@ -785,17 +745,13 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 .gbox.info { border-left: 3px solid var(--cobalt); }
 .gbox h4 {
   margin: 0 0 7px;
-  font-size: 13px;
+  font-size: 12.8px;
   font-weight: 700;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.gchips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
+.gchips { display: flex; flex-wrap: wrap; gap: 5px; }
 .gchip {
   font-family: var(--font-mono);
   font-size: 11.5px;
@@ -810,14 +766,14 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   background: var(--green-bg);
   color: var(--green);
 }
-.gchip.copyable:hover { filter: brightness(0.95); border-color: var(--green); }
+.gchip.copyable:hover { border-color: var(--green); }
 .gchip.ban {
   border-color: var(--red-border);
   background: var(--red-bg);
   color: var(--red);
 }
 
-/* QUICK TABLES */
+/* TABLES */
 .tables-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -827,65 +783,47 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 11px 12px;
+  padding: 10px 12px;
   font-size: 12.5px;
 }
-.qtable-card h4 {
-  margin: 0 0 7px;
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--accent);
-}
-.qtable {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-}
+.qtable-card h4 { margin: 0 0 7px; font-size: 13.5px; font-weight: 700; color: var(--accent); }
+.qtable { width: 100%; border-collapse: collapse; font-size: 12px; }
 .qtable th, .qtable td {
   text-align: left;
   padding: 5px 6px;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
-.qtable th { color: var(--text-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; }
+.qtable th { color: var(--text-muted); font-weight: 600; font-size: 11px; }
 
 /* STATUS BAR */
 .status-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text-muted);
   flex-wrap: wrap;
   gap: 8px;
-  padding: 0 2px;
-  animation: folioReveal 0.4s ease-out 0.12s both;
 }
 
 /* CARDS */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
-@media (max-width: 520px) {
-  .cards-grid { grid-template-columns: 1fr; }
-}
+@media (max-width: 520px) { .cards-grid { grid-template-columns: 1fr; } }
+
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 12px 13px;
+  padding: 11px 13px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  box-shadow: var(--shadow-card);
-  transition: border-color 0.14s, transform 0.14s;
-}
-.card.stagger-in {
-  animation: folioReveal 0.35s ease-out both;
-  animation-delay: var(--delay, 0ms);
+  gap: 7px;
+  transition: border-color 0.12s;
 }
 .card:hover { border-color: var(--border-strong); }
 .card.take { border-left: 3px solid var(--green); }
@@ -893,7 +831,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 .card.nuance { border-left: 3px solid var(--yellow); }
 .card.card-targeted {
   border-color: var(--accent);
-  animation: targetPulse 1.8s ease-in-out 2;
+  animation: targetPulse 1.6s ease-in-out 2;
 }
 
 .card-meta-top {
@@ -902,60 +840,39 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   align-items: center;
   gap: 6px;
 }
-.card-cat-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.card-num {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--text-dim);
-}
-.cat-label {
-  font-size: 11px;
-  color: var(--text-muted);
-  font-weight: 500;
-}
+.card-cat-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.card-num { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); }
+.cat-label { font-size: 11px; color: var(--text-muted); }
 .new-badge {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.03em;
-  padding: 1px 6px;
+  padding: 1px 5px;
   border-radius: 3px;
   background: var(--cobalt-solid);
   color: #f8fbff;
 }
-.card-tools {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
+.card-tools { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .icon-btn {
   border: 1px solid var(--border);
   background: var(--bg-elev);
   color: var(--text-muted);
-  width: 25px;
-  height: 24px;
+  width: 24px;
+  height: 23px;
   border-radius: 4px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1;
-  transition: all 0.12s;
 }
 .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
 .icon-btn.fav-on {
   border-color: var(--gold);
-  background: rgba(199, 139, 24, 0.14);
+  background: rgba(251, 191, 36, 0.14);
   color: var(--gold);
 }
-.icon-btn.fav-pop { animation: starPop 0.35s ease; }
 
 .card-head {
   display: flex;
@@ -964,10 +881,9 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   gap: 8px;
 }
 .card-title {
-  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 18px;
-  line-height: 1.18;
+  font-size: 14.5px;
+  line-height: 1.3;
   color: var(--text);
 }
 .badges {
@@ -981,7 +897,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: 3px;
   white-space: nowrap;
 }
@@ -994,25 +910,17 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 3px;
-  background: var(--red);
+  background: var(--red-solid);
   color: #fff;
   white-space: nowrap;
 }
 
-.card-rule {
-  font-size: 13px;
-  color: var(--text);
-  line-height: 1.48;
-}
-.examples {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
+.card-rule { font-size: 13px; color: var(--text); line-height: 1.46; }
+.examples { display: flex; flex-direction: column; gap: 4px; }
 .ex {
   font-size: 12px;
   font-family: var(--font-mono);
-  padding: 5px 8px;
+  padding: 4px 7px;
   border-radius: 4px;
   display: flex;
   align-items: flex-start;
@@ -1020,33 +928,24 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   gap: 6px;
   word-break: break-word;
 }
-.ex.good {
-  background: var(--green-bg);
-  border: 1px solid var(--green-border);
-  cursor: pointer;
-}
+.ex.good { background: var(--green-bg); border: 1px solid var(--green-border); cursor: pointer; }
 .ex.good:hover { border-color: var(--green); }
-.ex.bad {
-  background: var(--red-bg);
-  border: 1px solid var(--red-border);
-}
-.copy-hint {
-  font-size: 10px;
-  color: var(--text-muted);
-  flex-shrink: 0;
-  user-select: none;
-}
+.ex.bad { background: var(--red-bg); border: 1px solid var(--red-border); }
+.ex-sign { font-weight: 700; margin-right: 4px; }
+.ex.good .ex-sign { color: var(--green); }
+.ex.bad .ex-sign { color: var(--red); }
+.copy-hint { font-size: 10px; color: var(--text-muted); flex-shrink: 0; user-select: none; }
 .card-src {
   margin-top: auto;
-  padding-top: 6px;
-  border-top: 1px dashed var(--border);
+  padding-top: 5px;
+  border-top: 1px solid var(--border);
   font-size: 11px;
   color: var(--text-dim);
   font-family: var(--font-mono);
 }
 
 .empty-state {
-  padding: 36px 16px;
+  padding: 32px 16px;
   text-align: center;
   color: var(--text-muted);
   background: var(--bg-elev);
@@ -1061,15 +960,15 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   background: var(--accent-solid);
   color: #f8fbff;
   border: 1px solid var(--accent);
-  padding: 9px 14px;
+  padding: 8px 13px;
   border-radius: var(--radius);
   font-size: 12.5px;
   font-weight: 600;
   box-shadow: var(--shadow);
   z-index: 100;
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.16s, transform 0.16s;
+  transform: translateY(6px);
+  transition: opacity 0.15s, transform 0.15s;
   pointer-events: none;
 }
 .toast.show { opacity: 1; transform: translateY(0); }
@@ -1081,30 +980,30 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   <div class="topbar-inner">
     <div class="header-row">
       <div class="brand">
-        <span class="brand-title">Атлас <em>РКК</em> · Шпаргалка</span>
-        <span class="brand-stamp">Изд. IV · 139 правил · 14.12.2026</span>
+        <span class="brand-title">TagMe РКК</span>
+        <span class="brand-meta">139 правил · актуально на 14.12.2026</span>
       </div>
       <div class="header-actions">
-        <button class="btn active" id="btnToggleLinter" type="button">⚡ Чекер тегов</button>
-        <button class="btn btn-cobalt" id="btnToggleGlossary" type="button">📚 Словари</button>
-        <button class="btn" id="btnToggleTables" type="button">📋 Таблицы</button>
-        <button class="btn" id="btnTheme" type="button">☀️ Светлая</button>
+        <button class="btn active" id="btnToggleLinter" type="button">Чекер</button>
+        <button class="btn" id="btnToggleGlossary" type="button">Словари</button>
+        <button class="btn" id="btnToggleTables" type="button">Таблицы</button>
+        <button class="btn" id="btnTheme" type="button">Светлая тема</button>
       </div>
     </div>
     <div class="search-row">
       <div class="search-wrap">
-        <span class="search-icon">🔍</span>
+        <span class="search-icon"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.8"/><path d="M10.7 10.7L14 14"/></svg></span>
         <input id="searchInput" class="search-input" type="text" placeholder="Поиск по 139 правилам: ёлка, госномер, отпевание, Мытищи, папоротник, фелонь, ЧМЭ3, 20%..." autocomplete="off">
         <span id="searchKbd" class="search-kbd">/</span>
         <button id="searchClear" class="search-clear" type="button" title="Очистить">✕</button>
       </div>
       <div class="verdict-filters" id="verdictFilters">
         <button class="vbtn active" data-v="all" type="button">Все</button>
-        <button class="vbtn" data-v="take" type="button">🟢 Берём</button>
-        <button class="vbtn" data-v="broken" type="button">🔴 Битое</button>
-        <button class="vbtn" data-v="nuance" type="button">🟡 Нюанс</button>
-        <button class="vbtn pill-new" id="btnOnlyNew" type="button">✨ Новое <span class="pill-cnt">48</span></button>
-        <button class="vbtn pill-fav" id="btnOnlyFav" type="button">★ Избранное <span class="pill-cnt">0</span></button>
+        <button class="vbtn" data-v="take" type="button"><span class="dot dot-take"></span>Берём</button>
+        <button class="vbtn" data-v="broken" type="button"><span class="dot dot-broken"></span>Битое</button>
+        <button class="vbtn" data-v="nuance" type="button"><span class="dot dot-nuance"></span>Нюанс</button>
+        <button class="vbtn pill-new" id="btnOnlyNew" type="button">Новое <span class="pill-cnt">48</span></button>
+        <button class="vbtn pill-fav" id="btnOnlyFav" type="button">Избранное <span class="pill-cnt">0</span></button>
       </div>
     </div>
     <div class="cat-tabs" id="catTabs"></div>
@@ -1114,34 +1013,36 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 <main class="container">
   <section class="panel open linter-box" id="linterPanel">
     <div class="panel-title">
-      <h2 class="panel-heading"><span>⚡</span>Чекер тегов: НТ · СИ · КК · БТ · Повторы</h2>
-      <span class="panel-sub">локальная проверка · подсветка · автоисправление</span>
+      <h2 class="panel-heading">Чекер тегов (НТ / СИ / КК / БТ / повторы)</h2>
+      <span class="panel-sub">локальная проверка без отправки на сервер</span>
     </div>
     <textarea id="lintInput" placeholder="Вставь сюда итоговую строку тегов, например: Интерьер Успенского собора в городе Владимире, иконостас, саккос, митра"></textarea>
     <div class="lint-inline-wrap" id="lintInlineWrap">
       <div class="lint-inline-head">
-        <span>Разбор строки по тегам (клик по ошибке прокрутит к пояснению)</span>
-        <span>🟢 чисто · 🟡 предупреждение · 🔴 ошибка</span>
+        <span>Разбор строки по тегам (клик по тегу перейдёт к ошибке, × — удалить тег)</span>
+        <span><span class="dot dot-take"></span> чисто · <span class="dot dot-nuance"></span> предупреждение · <span class="dot dot-broken"></span> ошибка</span>
       </div>
       <div class="lint-inline-tokens" id="lintInlineTokens"></div>
     </div>
     <div class="linter-toolbar">
       <div class="linter-samples">
-        <button class="btn btn-sm" type="button" data-sample="clean">✅ Чистый пример</button>
-        <button class="btn btn-sm" type="button" data-sample="dirty1">❌ Ошибки (автофикс + дубль)</button>
-        <button class="btn btn-sm" type="button" data-sample="dirty2">❌ Неоднозначные (подсказки)</button>
-        <button class="btn btn-sm" type="button" data-sample="gibberish">❌ Бессмыслица / Не берём</button>
+        <span class="samples-lbl">Примеры:</span>
+        <button class="sample-link" type="button" data-sample="clean">Чистый</button>
+        <button class="sample-link" type="button" data-sample="dirty1">С ошибками</button>
+        <button class="sample-link" type="button" data-sample="dirty2">С подсказками</button>
+        <button class="sample-link" type="button" data-sample="gibberish">Запрещённые</button>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="btn btn-sm btn-toolbar-fix" id="btnToolbarAutofix" type="button" disabled title="Автоматически починить однозначные ошибки">✨ Исправить</button>
+      <div class="linter-actions">
+        <button class="btn btn-sm btn-strip-bt" id="btnStripForbidden" type="button" disabled title="Удалить теги БТ и бессмыслицу из строки">Убрать БТ</button>
+        <button class="btn btn-sm btn-toolbar-fix" id="btnToolbarAutofix" type="button" disabled title="Автоматически починить однозначные ошибки">Исправить</button>
         <button class="btn btn-sm" id="btnLintCopy" type="button">Копировать</button>
         <button class="btn btn-sm" id="btnLintClear" type="button">Очистить</button>
       </div>
     </div>
     <div class="autofix-banner" id="autofixBanner">
       <div class="autofix-top">
-        <span class="autofix-title">✨ Найдены автоисправимые ошибки синтаксиса/повторов</span>
-        <button class="btn btn-sm btn-autofix" id="btnApplyAutofix" type="button">✨ Исправить автоматически</button>
+        <span class="autofix-title">Найдены автоисправимые ошибки синтаксиса и повторов</span>
+        <button class="btn btn-sm btn-autofix" id="btnApplyAutofix" type="button">Исправить автоматически</button>
       </div>
       <div class="autofix-preview" id="autofixPreview"></div>
       <div class="autofix-changes" id="autofixChanges"></div>
@@ -1150,7 +1051,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
     <div class="linter-results" id="lintResults"></div>
     <div class="history-strip" id="historyStrip">
       <div class="history-head">
-        <span>🕘 Недавние проверки (клик — вернуть в поле)</span>
+        <span>Недавние проверки (клик — вернуть в поле)</span>
         <button class="btn btn-sm" id="btnClearHistory" type="button">Очистить историю</button>
       </div>
       <div class="history-list" id="historyList"></div>
@@ -1159,7 +1060,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 
   <section class="panel" id="glossaryPanel">
     <div class="panel-title">
-      <h2 class="panel-heading"><span>📚</span>Словари одним списком (породы, флора, транспорт, форма, промыслы, православие)</h2>
+      <h2 class="panel-heading">Словари одним списком (породы, флора, транспорт, форма, промыслы, православие)</h2>
       <button class="btn btn-sm" id="btnCloseGlossary" type="button">Свернуть</button>
     </div>
     <div class="glossary-controls">
@@ -1171,7 +1072,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 
   <section class="panel" id="tablesPanel">
     <div class="panel-title">
-      <h2 class="panel-heading"><span>📋</span>Быстрые таблицы сверки · 14.12.2026</h2>
+      <h2 class="panel-heading">Быстрые таблицы сверки · 14.12.2026</h2>
       <button class="btn btn-sm" id="btnCloseTables" type="button">Свернуть</button>
     </div>
     <div class="tables-grid">
@@ -1239,7 +1140,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 
   <div class="status-bar">
     <span id="statusText">Показано: 0</span>
-    <span style="font-size:11.5px;">Клик по зелёному примеру ✅ копирует тег · ☆ — в избранное · 🔗 — ссылка на правило</span>
+    <span>Клик по зелёному примеру копирует тег · звезда — в избранное · ссылка — на правило</span>
   </div>
 
   <section class="cards-grid" id="cardsGrid"></section>
@@ -3726,11 +3627,11 @@ const ALL_CARDS = [
 const GLOSSARIES = [
   {
     "id": "pets",
-    "name": "🐕 Собаки и кошки",
+    "name": "Собаки и кошки",
     "desc": "Безымянных собак и кошек берём ТОЛЬКО отечественных пород (выведенных в России/СССР). Обычные коты, дворняги и иностранные породы — Битое (Нет КК).",
     "groups": [
       {
-        "title": "✅ Породы собак РФ / СССР (БЕРЁМ)",
+        "title": "Породы собак РФ / СССР (берём)",
         "kind": "take",
         "items": [
           "Русская псовая борзая",
@@ -3755,7 +3656,7 @@ const GLOSSARIES = [
         ]
       },
       {
-        "title": "✅ Породы кошек РФ / СССР (БЕРЁМ)",
+        "title": "Породы кошек РФ / СССР (берём)",
         "kind": "take",
         "items": [
           "Сибирская кошка",
@@ -3772,7 +3673,7 @@ const GLOSSARIES = [
         ]
       },
       {
-        "title": "❌ Частые ловушки — НЕ БЕРЁМ (Нет КК)",
+        "title": "Частые ловушки — не берём (Нет КК)",
         "kind": "broken",
         "items": [
           "Сибирский хаски (США)",
@@ -3795,11 +3696,11 @@ const GLOSSARIES = [
   },
   {
     "id": "flora",
-    "name": "🌲 Деревья и флора",
+    "name": "Деревья и флора",
     "desc": "Названия растений пишем с МАЛОЙ буквы, всегда с родовым словом («растение», «цветок», «ветка», «кустарник»). Чёткие мелкие растения на переднем плане берём даже <10%.",
     "groups": [
       {
-        "title": "✅ Деревья — СТРОГИЙ СПИСОК (БЕРЁМ)",
+        "title": "Деревья — строгий список (берём)",
         "kind": "take",
         "items": [
           "Берёза (даже без листьев зимой)",
@@ -3817,7 +3718,7 @@ const GLOSSARIES = [
         ]
       },
       {
-        "title": "✅ Кустарники, травы, папоротники (БЕРЁМ)",
+        "title": "Кустарники, травы, папоротники (берём)",
         "kind": "take",
         "items": [
           "Можжевельник (хвойные кустарники берём все)",
@@ -3839,7 +3740,7 @@ const GLOSSARIES = [
         ]
       },
       {
-        "title": "❌ НЕ БЕРЁМ (Битое: Нет КК)",
+        "title": "Не берём (Битое: Нет КК)",
         "kind": "broken",
         "items": [
           "Ель / Новогодняя ёлка (живая и искусственная совр.)",
@@ -3862,11 +3763,11 @@ const GLOSSARIES = [
   },
   {
     "id": "transport",
-    "name": "🚂 Транспорт и быт СССР",
+    "name": "Транспорт и быт СССР",
     "desc": "Страну «советский/российский» и бортовой номер после дефиса НЕ пишем. Иностранные Boeing/Airbus/Mercedes берём ТОЛЬКО через их ливрею или служебную раскраску спецслужб РФ.",
     "groups": [
       {
-        "title": "✅ Спецзаказ СССР / экспорт / ленд-лиз (БЕРЁМ)",
+        "title": "Спецзаказ СССР / экспорт / ленд-лиз (берём)",
         "kind": "take",
         "items": [
           "Электровоз ЧС2 / ЧС4 / ЧС6 / ЧС7 / ЧС8 / ЧС200",
@@ -3890,7 +3791,7 @@ const GLOSSARIES = [
         ]
       },
       {
-        "title": "✅ Советские бытовые символы (БЕРЁМ без завода)",
+        "title": "Советские бытовые символы (берём без завода)",
         "kind": "take",
         "items": [
           "Самовар",
@@ -3913,7 +3814,7 @@ const GLOSSARIES = [
         ]
       },
       {
-        "title": "❌ Общемировые иномарки и трофеи (НЕ БЕРЁМ)",
+        "title": "Общемировые иномарки и трофеи (не берём)",
         "kind": "broken",
         "items": [
           "Boeing 737 / 747 / 777 (только ливрея!)",
@@ -3929,11 +3830,11 @@ const GLOSSARIES = [
   },
   {
     "id": "military",
-    "name": "🎖️ Форма и ведомства",
+    "name": "Форма и ведомства",
     "desc": "Слово «форма» всегда в ЕДИНСТВЕННОМ числе! Для современной формы РФ род войск обязателен. Полицию РФ НЕ берём (только раскраску её машин и советскую милицию).",
     "groups": [
       {
-        "title": "✅ Проверенные шаблоны военной и кадетской формы (БЕРЁМ)",
+        "title": "Проверенные шаблоны военной и кадетской формы (берём)",
         "kind": "take",
         "items": [
           "Военная форма ВДВ РФ",
@@ -3957,7 +3858,7 @@ const GLOSSARIES = [
         ]
       },
       {
-        "title": "❌ Запрещено / Недостаточно данных (БЬЁМ или уточняем)",
+        "title": "Запрещено / недостаточно данных (бьём или уточняем)",
         "kind": "broken",
         "items": [
           "Военная форма РФ (без рода войск -> ошибка КК!)",
@@ -3971,11 +3872,11 @@ const GLOSSARIES = [
   },
   {
     "id": "crafts",
-    "name": "🎨 Промыслы и роспись",
+    "name": "Промыслы и роспись",
     "desc": "Проверяй точное написание! Ложки, тарелки, подносы и платки без названия завода или конкретного промысла не принимаются (КК).",
     "groups": [
       {
-        "title": "✅ Основные народные промыслы, росписи и заводы (БЕРЁМ)",
+        "title": "Основные народные промыслы, росписи и заводы (берём)",
         "kind": "take",
         "items": [
           "Павловопосадский платок (строго -ово-!)",
@@ -4004,7 +3905,7 @@ const GLOSSARIES = [
         ]
       },
       {
-        "title": "❌ Типичные ошибки промыслов",
+        "title": "Типичные ошибки промыслов",
         "kind": "broken",
         "items": [
           "Павлопосадский платок (ошибка: пиши павлОВОпосадский!)",
@@ -4018,11 +3919,11 @@ const GLOSSARIES = [
   },
   {
     "id": "religion",
-    "name": "⛪ Православие и иконы",
+    "name": "Православие и иконы",
     "desc": "Разграничивай фелонь (без рукавов — священник) и саккос (широкие рукава — архиерей). Не пиши цвет облачения в отрыве, если уже перечислены детали риз!",
     "groups": [
       {
-        "title": "✅ Саны и облачения (безымянные через «Одеяние / Облачение»)",
+        "title": "Саны и облачения (безымянные через «Одеяние / Облачение»)",
         "kind": "take",
         "items": [
           "Одеяние православного иеромонаха, ряса, клобук, фелонь, епитрахиль",
@@ -4038,7 +3939,7 @@ const GLOSSARIES = [
         ]
       },
       {
-        "title": "✅ Грамматика икон и богослужебные книги",
+        "title": "Грамматика икон и богослужебные книги",
         "kind": "info",
         "items": [
           "Икона Покрова Пресвятой Богородицы (род. п. БЕЗ кавычек)",
@@ -4055,7 +3956,7 @@ const GLOSSARIES = [
         ]
       },
       {
-        "title": "✅ 8 уставных цветов (для общего плана 10–15% БЕЗ деталей риз)",
+        "title": "8 уставных цветов (для общего плана 10–15% без деталей риз)",
         "kind": "info",
         "items": [
           "Белое богослужебное облачение",
@@ -4708,6 +4609,30 @@ function autoFixTags(raw) {
   return { fixed, changes: [...changes] };
 }
 
+function stripForbiddenTags(raw) {
+  const res = checkTags(raw);
+  if (res.empty || !res.tags.length) return { cleaned: "", removedCount: 0, removedTags: [] };
+  const badIndices = new Set();
+  for (const it of res.issues) {
+    if (typeof it.tagIdx !== "number" || it.tagIdx < 0) continue;
+    if (it.code === "БТ" || /^(?:Бессмысленный тег|Тег полностью на латинице|Слишком короткий|Похоже на бессмыслицу)/.test(it.msg)) {
+      badIndices.add(it.tagIdx);
+    }
+  }
+  if (!badIndices.size) return { cleaned: res.tags.join(", "), removedCount: 0, removedTags: [] };
+  const kept = [];
+  const removedTags = [];
+  res.tags.forEach((t, idx) => {
+    if (badIndices.has(idx)) removedTags.push(t);
+    else kept.push(t);
+  });
+  if (kept.length) {
+    const t0 = kept[0];
+    if (/^[а-яёa-z]/.test(t0)) kept[0] = t0[0].toUpperCase() + t0.slice(1);
+  }
+  return { cleaned: kept.join(", "), removedCount: removedTags.length, removedTags };
+}
+
 // === СОСТОЯНИЕ И ХРАНИЛИЩЕ ===
 const STORAGE_FAVS = "rkk_favs";
 const STORAGE_HIST = "rkk_history";
@@ -4749,6 +4674,7 @@ const elAutofixBanner = document.getElementById("autofixBanner");
 const elAutofixPreview = document.getElementById("autofixPreview");
 const elAutofixChanges = document.getElementById("autofixChanges");
 const elBtnToolbarAutofix = document.getElementById("btnToolbarAutofix");
+const elBtnStripForbidden = document.getElementById("btnStripForbidden");
 const elLintResults = document.getElementById("lintResults");
 const elHistoryStrip = document.getElementById("historyStrip");
 const elHistoryList = document.getElementById("historyList");
@@ -4762,6 +4688,11 @@ const elToast = document.getElementById("toast");
 
 let lastCheckResult = null;
 let lastAutoFix = null;
+let lastStripResult = null;
+
+const ICO_STAR_EMPTY = '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.7l1.95 4 4.4.65-3.18 3.1.75 4.38L8 11.75l-3.92 2.08.75-4.38L1.65 6.35l4.4-.65L8 1.7z"/></svg>';
+const ICO_STAR_FILL = '<svg class="ico" viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.2"><path d="M8 1.7l1.95 4 4.4.65-3.18 3.1.75 4.38L8 11.75l-3.92 2.08.75-4.38L1.65 6.35l4.4-.65L8 1.7z"/></svg>';
+const ICO_LINK = '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6.5 9.5a3.5 3.5 0 0 0 5 0l2-2a3.54 3.54 0 0 0-5-5l-1 1"/><path d="M9.5 6.5a3.5 3.5 0 0 0-5 0l-2 2a3.54 3.54 0 0 0 5 5l1-1"/></svg>';
 
 function showToast(msg) {
   elToast.textContent = msg;
@@ -4858,15 +4789,13 @@ function render() {
     const newStamp = c.isNew ? `<span class="new-badge">НОВОЕ${c.updatedAt ? " · " + escapeHtml(c.updatedAt) : ""}</span>` : "";
     const reasonBadge = c.brokenReason ? `<span class="rbadge">${escapeHtml(c.brokenReason)}</span>` : "";
     const goodHtml = c.good.map(g =>
-      `<div class="ex good" data-copy="${escapeHtml(g)}" title="Кликни, чтобы скопировать"><span>✅ ${escapeHtml(g)}</span><span class="copy-hint">коп.</span></div>`
+      `<div class="ex good" data-copy="${escapeHtml(g)}" title="Кликни, чтобы скопировать"><span><span class="ex-sign">+</span>${escapeHtml(g)}</span><span class="copy-hint">коп.</span></div>`
     ).join("");
     const badHtml = (c.bad || []).map(b =>
-      `<div class="ex bad"><span>❌ ${escapeHtml(b)}</span></div>`
+      `<div class="ex bad"><span><span class="ex-sign">−</span>${escapeHtml(b)}</span></div>`
     ).join("");
-    const staggerCls = initialRender && idx < 12 ? " stagger-in" : "";
-    const delayAttr = initialRender && idx < 12 ? ` style="--delay:${140 + idx * 24}ms"` : "";
 
-    return `<article class="card ${c.verdict}${staggerCls}" data-card-id="${escapeHtml(c.id)}"${delayAttr}>
+    return `<article class="card ${c.verdict}" data-card-id="${escapeHtml(c.id)}">
       <div class="card-meta-top">
         <div class="card-cat-row">
           <span class="card-num">№ ${num}</span>
@@ -4874,8 +4803,8 @@ function render() {
           ${newStamp}
         </div>
         <div class="card-tools">
-          <button class="icon-btn btn-star${isFav ? " fav-on" : ""}" data-fav="${escapeHtml(c.id)}" type="button" title="${isFav ? "Убрать из избранного" : "В избранное"}">${isFav ? "★" : "☆"}</button>
-          <button class="icon-btn btn-share" data-share="${escapeHtml(c.id)}" type="button" title="Скопировать ссылку на правило">🔗</button>
+          <button class="icon-btn btn-star${isFav ? " fav-on" : ""}" data-fav="${escapeHtml(c.id)}" type="button" title="${isFav ? "Убрать из избранного" : "В избранное"}">${isFav ? ICO_STAR_FILL : ICO_STAR_EMPTY}</button>
+          <button class="icon-btn btn-share" data-share="${escapeHtml(c.id)}" type="button" title="Скопировать ссылку на правило">${ICO_LINK}</button>
         </div>
       </div>
       <div class="card-head">
@@ -4913,7 +4842,7 @@ function renderHistory() {
   elHistoryStrip.classList.add("show");
   elHistoryList.innerHTML = state.history.map((item, idx) => {
     const cls = item.errCount > 0 ? "err" : "ok";
-    const badge = item.errCount > 0 ? `❌ ${item.errCount}` : "✅ 0";
+    const badge = item.errCount > 0 ? `${item.errCount} ош.` : "OK";
     return `<div class="hist-pill" data-hist-idx="${idx}" title="${escapeHtml(item.text)}">
       <span class="hist-badge ${cls}">${badge}</span>
       <span class="hist-text">${escapeHtml(item.text)}</span>
@@ -4943,22 +4872,43 @@ function renderLinter() {
     if (elBtnToolbarAutofix) {
       elBtnToolbarAutofix.classList.remove("ready");
       elBtnToolbarAutofix.disabled = true;
-      elBtnToolbarAutofix.textContent = "✨ Исправить";
+      elBtnToolbarAutofix.textContent = "Исправить";
+    }
+    if (elBtnStripForbidden) {
+      elBtnStripForbidden.classList.remove("ready");
+      elBtnStripForbidden.disabled = true;
+      elBtnStripForbidden.textContent = "Убрать БТ";
     }
     elLintResults.innerHTML = "";
     lastAutoFix = null;
+    lastStripResult = null;
     return;
   }
 
-  // Фича 3: Inline-подсветка по тегам прямо под полем
+  // Фича 3: Inline-подсветка по тегам с кнопкой удаления ×
   elLintInlineWrap.classList.add("has-content");
-  const gMarkers = res.globalFlags.map(f => `<span class="gmarker">⚠ ${escapeHtml(f)}</span>`).join("");
+  const gMarkers = res.globalFlags.map(f => `<span class="gmarker">${escapeHtml(f)}</span>`).join("");
   const tagChips = res.tagStatus.map(ts => {
     const codeBadge = ts.codes.length ? `<span class="itag-code">${escapeHtml(ts.codes[0])}</span>` : "";
-    const clickAttr = ts.level !== "ok" ? ` data-jump-tag="${ts.idx}" title="Нажмите, чтобы перейти к ошибке"` : "";
-    return `<span class="itag ${ts.level}"${clickAttr}><span class="itag-num">#${ts.idx + 1}</span><span>${escapeHtml(ts.tag)}</span>${codeBadge}</span>`;
+    const clickAttr = ts.level !== "ok" ? ` data-jump-tag="${ts.idx}" title="Нажмите, чтобы перейти к пояснению"` : "";
+    return `<span class="itag ${ts.level}"><span class="itag-label"${clickAttr}><span class="itag-num">#${ts.idx + 1}</span> <span>${escapeHtml(ts.tag)}</span> ${codeBadge}</span><button class="itag-del" data-del-tag="${ts.idx}" type="button" title="Удалить тег">×</button></span>`;
   }).join("");
   elLintInlineTokens.innerHTML = gMarkers + tagChips;
+
+  // Убрать БТ / бессмыслицу
+  const st = stripForbiddenTags(raw);
+  lastStripResult = st;
+  if (elBtnStripForbidden) {
+    if (st.removedCount > 0) {
+      elBtnStripForbidden.disabled = false;
+      elBtnStripForbidden.classList.add("ready");
+      elBtnStripForbidden.textContent = `Убрать БТ (${st.removedCount})`;
+    } else {
+      elBtnStripForbidden.disabled = true;
+      elBtnStripForbidden.classList.remove("ready");
+      elBtnStripForbidden.textContent = "Убрать БТ";
+    }
+  }
 
   // Фича 1: Автоисправление
   const af = autoFixTags(raw);
@@ -4970,7 +4920,7 @@ function renderLinter() {
     if (elBtnToolbarAutofix) {
       elBtnToolbarAutofix.disabled = false;
       elBtnToolbarAutofix.classList.add("ready");
-      elBtnToolbarAutofix.textContent = af.changes.length ? `✨ Исправить (${af.changes.length})` : "✨ Исправить";
+      elBtnToolbarAutofix.textContent = af.changes.length ? `Исправить (${af.changes.length})` : "Исправить";
     }
   } else {
     lastAutoFix = null;
@@ -4978,12 +4928,12 @@ function renderLinter() {
     if (elBtnToolbarAutofix) {
       elBtnToolbarAutofix.disabled = true;
       elBtnToolbarAutofix.classList.remove("ready");
-      elBtnToolbarAutofix.textContent = "✨ Исправить";
+      elBtnToolbarAutofix.textContent = "Исправить";
     }
   }
 
   if (!res.issues.length) {
-    elLintResults.innerHTML = `<div class="lint-ok">✅ Ошибок формата, повторов, бессмыслицы и запрещённых объектов не найдено (проверено тегов: ${res.tags.length}). Проверь фактчекинг и порог площади (&gt;10% / сумма &gt;20%).</div>`;
+    elLintResults.innerHTML = `<div class="lint-ok">Ошибок формата, повторов, бессмыслицы и запрещённых объектов не найдено (тегов: ${res.tags.length}). Проверь фактчекинг и порог площади (&gt;10% / сумма &gt;20%).</div>`;
     return;
   }
 
@@ -5028,7 +4978,7 @@ function renderGlossary() {
       const prefix = q ? `${g.name}: ` : "";
       const chips = items.map(it => {
         if (gr.kind === "broken") {
-          return `<span class="gchip ban">❌ ${escapeHtml(it)}</span>`;
+          return `<span class="gchip ban">${escapeHtml(it)}</span>`;
         }
         return `<span class="gchip copyable" data-copy="${escapeHtml(it)}" title="Кликни, чтобы скопировать">${escapeHtml(it)}</span>`;
       }).join("");
@@ -5106,17 +5056,14 @@ elGrid.addEventListener("click", e => {
       showToast("Убрано из избранного");
     } else {
       state.favs.add(id);
-      showToast("Добавлено в избранное ★");
+      showToast("Добавлено в избранное");
     }
     saveJson(STORAGE_FAVS, [...state.favs]);
     if (state.onlyFavs) {
       render();
     } else {
       starBtn.classList.toggle("fav-on", state.favs.has(id));
-      starBtn.textContent = state.favs.has(id) ? "★" : "☆";
-      starBtn.classList.remove("fav-pop");
-      void starBtn.offsetWidth;
-      starBtn.classList.add("fav-pop");
+      starBtn.innerHTML = state.favs.has(id) ? ICO_STAR_FILL : ICO_STAR_EMPTY;
       updateFilterBadges();
     }
     return;
@@ -5128,7 +5075,7 @@ elGrid.addEventListener("click", e => {
     const base = location.href.split("#")[0];
     const url = `${base}#rule=${encodeURIComponent(id)}`;
     try { history.replaceState(null, "", `#rule=${encodeURIComponent(id)}`); } catch {}
-    copyText(url, "Ссылка на правило скопирована 🔗");
+    copyText(url, "Ссылка на правило скопирована");
     return;
   }
 
@@ -5139,6 +5086,19 @@ elGrid.addEventListener("click", e => {
 });
 
 elLintInlineTokens.addEventListener("click", e => {
+  const delBtn = e.target.closest("[data-del-tag]");
+  if (delBtn && lastCheckResult) {
+    const idx = Number(delBtn.dataset.delTag);
+    const arr = lastCheckResult.tags.filter((_, i) => i !== idx);
+    if (arr.length && /^[а-яёa-z]/.test(arr[0])) {
+      arr[0] = arr[0][0].toUpperCase() + arr[0].slice(1);
+    }
+    elLintInput.value = arr.join(", ");
+    renderLinter();
+    if (arr.length) pushHistory(elLintInput.value);
+    showToast("Тег удалён из строки");
+    return;
+  }
   const pill = e.target.closest("[data-jump-tag]");
   if (!pill) return;
   const idx = pill.dataset.jumpTag;
@@ -5172,10 +5132,23 @@ function applyAutoFixAction() {
   elLintInput.value = lastAutoFix;
   renderLinter();
   pushHistory(elLintInput.value);
-  showToast("Автоисправление применено ✨");
+  showToast("Автоисправление применено");
 }
 document.getElementById("btnApplyAutofix").addEventListener("click", applyAutoFixAction);
 if (elBtnToolbarAutofix) elBtnToolbarAutofix.addEventListener("click", applyAutoFixAction);
+if (elBtnStripForbidden) {
+  elBtnStripForbidden.addEventListener("click", () => {
+    if (!lastStripResult || !lastStripResult.removedCount) return;
+    elLintInput.value = lastStripResult.cleaned;
+    renderLinter();
+    if (lastStripResult.cleaned) {
+      pushHistory(elLintInput.value);
+      showToast(`Убрано запрещённых/невалидных тегов: ${lastStripResult.removedCount}`);
+    } else {
+      showToast("Все теги запрещены/невалидны — если других РКК нет, ставь Битое (Нет КК)");
+    }
+  });
+}
 
 let histDebounce = null;
 elLintInput.addEventListener("input", () => {
@@ -5273,7 +5246,7 @@ document.getElementById("btnLintCopy").addEventListener("click", () => {
 const btnTheme = document.getElementById("btnTheme");
 function applyTheme(t) {
   document.documentElement.setAttribute("data-theme", t);
-  btnTheme.textContent = t === "dark" ? "☀️ Светлая" : "🌙 Тёмно-синяя";
+  btnTheme.textContent = t === "dark" ? "Светлая тема" : "Тёмно-синяя тема";
   try { localStorage.setItem(STORAGE_THEME, t); } catch {}
 }
 btnTheme.addEventListener("click", () => {
