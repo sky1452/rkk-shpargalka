@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TagMe РКК · Шпаргалка и чекер тегов (обновлено 15.12.2026 01:57 МСК)</title>
-<meta name="description" content="Справочник и чекер тегов по проекту TagMe РКК: 139 правил, автоисправление, подсказки, словари, избранное и история проверок. Обновлено 15.12.2026 01:57 МСК.">
+<title>TagMe РКК · Шпаргалка и чекер тегов (обновлено 15.12.2026 02:14 МСК)</title>
+<meta name="description" content="Справочник и чекер тегов по проекту TagMe РКК: 139 правил, автоисправление, подсказки, словари, избранное и история проверок. Обновлено 15.12.2026 02:14 МСК.">
 <meta property="og:title" content="TagMe РКК · Шпаргалка и чекер тегов">
-<meta property="og:description" content="139 правил РКК (обновлено 15.12.2026 01:57 МСК), автофикс тегов, «Может быть», подсветка ошибок и словари.">
+<meta property="og:description" content="139 правил РКК (обновлено 15.12.2026 02:14 МСК), автофикс тегов, «Может быть», подсветка ошибок и словари.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1055,6 +1055,82 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45); }
+  50% { box-shadow: 0 0 0 5px rgba(52, 211, 153, 0); }
+}
+
+.stats-dock {
+  position: fixed;
+  left: 14px;
+  top: 186px;
+  width: 152px;
+  z-index: 45;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  box-shadow: var(--shadow);
+}
+.stats-dock-head {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--border);
+}
+.stats-dock-head + .stats-row { border-top: none; }
+.stats-lbl {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.stats-val {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.stats-val.is-live { color: var(--green); }
+.dot-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+  flex-shrink: 0;
+  animation: livePulse 2.2s ease-in-out infinite;
+}
+
+@media (max-width: 1659px) {
+  .stats-dock {
+    position: static;
+    width: fit-content;
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 6px 12px;
+    margin-bottom: 10px;
+    box-shadow: none;
+  }
+  .stats-dock-head { display: none; }
+  .stats-row { border-top: none; padding: 1px 0; }
+}
+
 </style>
 </head>
 <body>
@@ -1069,7 +1145,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
     <div class="header-row">
       <div class="brand">
         <span class="brand-title">TagMe РКК</span>
-        <span class="brand-meta">139 правил · обновлено 15.12.2026 01:57 МСК</span>
+        <span class="brand-meta">139 правил · обновлено 15.12.2026 02:14 МСК</span>
       </div>
       <div class="header-actions">
         <button class="btn active" id="btnToggleLinter" type="button">Чекер</button>
@@ -1099,6 +1175,22 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 </header>
 
 <main class="container">
+  <aside class="stats-dock" id="statsDock" aria-label="Статистика посещений" title="Онлайн обновляется каждые 35 секунд (окно 2 мин); «Сегодня» считается по МСК">
+    <div class="stats-dock-head">Статистика</div>
+    <div class="stats-row">
+      <span class="stats-lbl"><span class="dot-live"></span>Онлайн</span>
+      <span class="stats-val is-live" id="statOnline">—</span>
+    </div>
+    <div class="stats-row">
+      <span class="stats-lbl">Сегодня</span>
+      <span class="stats-val" id="statToday">—</span>
+    </div>
+    <div class="stats-row">
+      <span class="stats-lbl">Сессий всего</span>
+      <span class="stats-val" id="statTotal">—</span>
+    </div>
+  </aside>
+
   <section class="panel open linter-box" id="linterPanel">
     <div class="panel-title">
       <h2 class="panel-heading">Чекер тегов (НТ / СИ / КК / БТ / повторы)</h2>
@@ -1161,7 +1253,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 
   <section class="panel" id="tablesPanel">
     <div class="panel-title">
-      <h2 class="panel-heading">Быстрые таблицы сверки · обновлено 15.12.2026 01:57 МСК</h2>
+      <h2 class="panel-heading">Быстрые таблицы сверки · обновлено 15.12.2026 02:14 МСК</h2>
       <button class="btn btn-sm" id="btnCloseTables" type="button">Свернуть</button>
     </div>
     <div class="tables-grid">
@@ -5955,6 +6047,133 @@ render();
 renderHistory();
 renderGlossary();
 focusRuleByHash();
+
+// === ЖИВАЯ СТАТИСТИКА (ОНЛАЙН / СЕГОДНЯ / СЕССИИ) ===
+const STATS_NS = "sky1452-tagme-rkk-v1";
+const STATS_BUCKET_MS = 120000;
+const STATS_HEARTBEAT_MS = 35000;
+let activeStatsProvider = 0;
+
+function getMskDateKey() {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Moscow",
+      year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    const mp = Object.fromEntries(parts.map(x => [x.type, x.value]));
+    return `${mp.year}-${mp.month}-${mp.day}`;
+  } catch {
+    return new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
+  }
+}
+
+async function counterFetchProvider(provider, action, key) {
+  const safeKey = encodeURIComponent(key);
+  const url = provider === 0
+    ? `https://abacus.jasoncameron.dev/${action}/${STATS_NS}/${safeKey}`
+    : `https://countapi.mileshilliard.com/api/v1/${action}/${STATS_NS.replace(/-/g, "_")}_${encodeURIComponent(key.replace(/-/g, "_"))}`;
+  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+  try {
+    const res = await fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined });
+    if (res.status === 404 && action === "get") return 0;
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const val = Number(data && data.value);
+    return Number.isFinite(val) ? val : null;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function counterReq(action, key) {
+  const order = activeStatsProvider === 0 ? [0, 1] : [1, 0];
+  for (const prov of order) {
+    try {
+      const val = await counterFetchProvider(prov, action, key);
+      if (val !== null) {
+        activeStatsProvider = prov;
+        return val;
+      }
+    } catch {}
+  }
+  return null;
+}
+
+function fmtStatNum(n) {
+  return typeof n === "number" && Number.isFinite(n) ? n.toLocaleString("ru-RU") : "—";
+}
+
+async function refreshOnline(isLive) {
+  const elOnline = document.getElementById("statOnline");
+  if (!elOnline) return;
+  const now = Date.now();
+  const bucket = Math.floor(now / STATS_BUCKET_MS);
+  const bucketKey = `on-${bucket}`;
+  let alreadyHit = false;
+  try { alreadyHit = localStorage.getItem("rkk_stat_on_b") === String(bucket); } catch {}
+  const needHit = isLive && !alreadyHit;
+  const currVal = await counterReq(needHit ? "hit" : "get", bucketKey);
+  if (needHit && typeof currVal === "number") {
+    try { localStorage.setItem("rkk_stat_on_b", String(bucket)); } catch {}
+  }
+  let displayVal = currVal;
+  if ((now % STATS_BUCKET_MS) < 45000) {
+    const prevVal = await counterReq("get", `on-${bucket - 1}`);
+    if (typeof prevVal === "number") {
+      displayVal = Math.max(typeof displayVal === "number" ? displayVal : 0, prevVal);
+    }
+  }
+  if (isLive && (displayVal === null || displayVal < 1)) {
+    displayVal = displayVal === null ? null : 1;
+  }
+  elOnline.textContent = fmtStatNum(displayVal);
+}
+
+async function initLiveStats() {
+  const elOnline = document.getElementById("statOnline");
+  const elToday = document.getElementById("statToday");
+  const elTotal = document.getElementById("statTotal");
+  if (!elOnline && !elToday && !elTotal) return;
+
+  const isLive = /^https?:$/.test(location.protocol);
+  const todayKey = getMskDateKey();
+
+  const loadToday = async () => {
+    if (!elToday) return;
+    let sameDay = false;
+    try { sameDay = localStorage.getItem("rkk_stat_day") === todayKey; } catch {}
+    const needHit = isLive && !sameDay;
+    const val = await counterReq(needHit ? "hit" : "get", `day-${todayKey}`);
+    if (needHit && typeof val === "number") {
+      try { localStorage.setItem("rkk_stat_day", todayKey); } catch {}
+    }
+    elToday.textContent = fmtStatNum(isLive && typeof val === "number" ? Math.max(1, val) : val);
+  };
+
+  const loadTotal = async () => {
+    if (!elTotal) return;
+    let hasSess = false;
+    try { hasSess = sessionStorage.getItem("rkk_stat_sess") === "1"; } catch {}
+    const needHit = isLive && !hasSess;
+    const val = await counterReq(needHit ? "hit" : "get", "sessions-total");
+    if (needHit && typeof val === "number") {
+      try { sessionStorage.setItem("rkk_stat_sess", "1"); } catch {}
+    }
+    elTotal.textContent = fmtStatNum(isLive && typeof val === "number" ? Math.max(1, val) : val);
+  };
+
+  await Promise.all([refreshOnline(isLive), loadToday(), loadTotal()]);
+
+  setInterval(() => {
+    if (!document.hidden) refreshOnline(isLive);
+  }, STATS_HEARTBEAT_MS);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshOnline(isLive);
+  });
+}
+
+initLiveStats();
 
 </script>
 </body>
