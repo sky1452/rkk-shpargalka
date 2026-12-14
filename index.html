@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TagMe РКК — Универсальная шпаргалка и чекер тегов (до 14.12.2026)</title>
+<meta name="description" content="Актуальная шпаргалка и чекер тегов по проекту TagMe РКК: 71 правило из инструкции, таблиц, ОС и Флудилки до 14.12.2026.">
+<meta property="og:title" content="TagMe РКК — Шпаргалка и чекер тегов">
+<meta property="og:description" content="Живой поиск по правилам РКК, вердикты Берём/Битое, готовые шаблоны и мгновенная проверка тегов перед отправкой.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234c8dff'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='26' fill='white'%3E%D0%A0%D0%9A%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0f1218;
+    --bg-elev: #171c25;
+    --bg-card: #1c222d;
+    --bg-input: #11161f;
+    --border: #2a3342;
+    --border-strong: #39465c;
+    --text: #e8edf5;
+    --text-muted: #9aa7bd;
+    --text-dim: #738096;
+    --accent: #4c8dff;
+    --accent-soft: rgba(76, 141, 255, 0.14);
+    --green: #2ecc71;
+    --green-bg: rgba(46, 204, 113, 0.13);
+    --green-border: rgba(46, 204, 113, 0.38);
+    --red: #ff5c6c;
+    --red-bg: rgba(255, 92, 108, 0.13);
+    --red-border: rgba(255, 92, 108, 0.38);
+    --yellow: #f5b942;
+    --yellow-bg: rgba(245, 185, 66, 0.14);
+    --yellow-border: rgba(245, 185, 66, 0.40);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --radius: 10px;
+  }
+  [data-theme="light"] {
+    --bg: #f4f6fa;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-input: #f0f3f8;
+    --border: #dce2ec;
+    --border-strong: #c2ccdc;
+    --text: #18202c;
+    --text-muted: #526075;
+    --text-dim: #7c8aa0;
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.10);
+    --green: #15803d;
+    --green-bg: rgba(22, 163, 74, 0.10);
+    --green-border: rgba(22, 163, 74, 0.35);
+    --red: #dc2626;
+    --red-bg: rgba(220, 38, 38, 0.09);
+    --red-border: rgba(220, 38, 38, 0.35);
+    --yellow: #b45309;
+    --yellow-bg: rgba(217, 119, 6, 0.11);
+    --yellow-border: rgba(217, 119, 6, 0.35);
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .brand-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(76, 141, 255, 0.28);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .btn:hover { border-color: var(--border-strong); background: var(--accent-soft); }
+  .btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-sm { padding: 3px 8px; font-size: 12px; }
+
+  .search-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1 1 280px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 8px 66px 8px 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    outline: none;
+    font-size: 13.5px;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    pointer-events: none;
+    font-size: 13px;
+  }
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    display: none;
+  }
+  .search-clear:hover { background: var(--accent-soft); color: var(--text); }
+  .search-kbd {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 0 5px;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .verdict-filters {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .vbtn {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .vbtn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+  .cat-tabs {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+  }
+  .ctab {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .ctab:hover { border-color: var(--border-strong); color: var(--text); }
+  .ctab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .ctab .cnt {
+    font-size: 11px;
+    opacity: 0.85;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.18);
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 14px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .panel {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel-title {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .linter-box textarea {
+    width: 100%;
+    min-height: 70px;
+    resize: vertical;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    outline: none;
+    font-size: 13.5px;
+  }
+  .linter-box textarea:focus { border-color: var(--accent); }
+  .linter-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .linter-samples { display: flex; gap: 5px; flex-wrap: wrap; }
+  .linter-results { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .lint-ok {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .lint-item {
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.8px;
+  }
+  .lint-item.warn {
+    background: var(--yellow-bg);
+    border-color: var(--yellow-border);
+  }
+  .err-code {
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--red);
+    color: #fff;
+    margin-top: 1px;
+  }
+  .lint-item.warn .err-code { background: var(--yellow); color: #111; }
+  .lint-fix { color: var(--text-muted); margin-top: 2px; font-size: 12px; }
+
+  .tables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 10px;
+  }
+  .qtable-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12.5px;
+  }
+  .qtable-card h4 {
+    margin: 0 0 7px;
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .qtable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .qtable th, .qtable td {
+    text-align: left;
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .qtable th { color: var(--text-muted); font-weight: 600; }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 520px) {
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .card.take { border-top: 3px solid var(--green); }
+  .card.broken { border-top: 3px solid var(--red); }
+  .card.nuance { border-top: 3px solid var(--yellow); }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-title {
+    font-weight: 700;
+    font-size: 13.8px;
+    line-height: 1.3;
+  }
+  .badges {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+  .vbadge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .vbadge.take { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .vbadge.broken { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+  .vbadge.nuance { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
+  .rbadge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(255, 92, 108, 0.22);
+    color: var(--red);
+    border: 1px solid var(--red-border);
+    white-space: nowrap;
+  }
+  .cat-label {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .card-rule {
+    font-size: 12.8px;
+    color: var(--text);
+  }
+  .examples {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ex {
+    font-size: 12.2px;
+    padding: 4px 7px;
+    border-radius: 6px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+    word-break: break-word;
+  }
+  .ex.good {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    cursor: pointer;
+  }
+  .ex.good:hover { filter: brightness(1.08); }
+  .ex.bad {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+  }
+  .copy-hint {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .card-src {
+    margin-top: auto;
+    padding-top: 4px;
+    border-top: 1px dashed var(--border);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .empty-state {
+    padding: 36px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    background: var(--bg-elev);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+  }
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: #111827;
+    color: #fff;
+    border: 1px solid #374151;
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 100;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.16s, transform 0.16s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="header-row">
+      <div class="brand">
+        <span>TagMe РКК · Шпаргалка</span>
+        <span class="brand-badge">Актуально на 14.12.2026</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn active" id="btnToggleLinter" type="button">⚡ Чекер тегов</button>
+        <button class="btn" id="btnToggleTables" type="button">📋 Быстрые таблицы</button>
+        <button class="btn" id="btnTheme" type="button">☀️ Тема</button>
+      </div>
+    </div>
+    <div class="search-row">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" class="search-input" type="text" placeholder="Поиск: ёлка, госномер, отпевание, Мытищи, папоротник, фелонь, ЧМЭ3, 20%..." autocomplete="off">
+        <span id="searchKbd" class="search-kbd">/</span>
+        <button id="searchClear" class="search-clear" type="button" title="Очистить">✕</button>
+      </div>
+      <div class="verdict-filters" id="verdictFilters">
+        <button class="vbtn active" data-v="all" type="button">Все</button>
+        <button class="vbtn" data-v="take" type="button">🟢 Берём</button>
+        <button class="vbtn" data-v="broken" type="button">🔴 Битое</button>
+        <button class="vbtn" data-v="nuance" type="button">🟡 Нюанс / Шаблон</button>
+      </div>
+    </div>
+    <div class="cat-tabs" id="catTabs"></div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="panel open linter-box" id="linterPanel">
+    <div class="panel-title">
+      <span>⚡ Чекер тегов перед отправкой (проверка НТ / СИ / КК / БТ)</span>
+      <span style="font-size:11.5px;color:var(--text-muted);font-weight:400;">Проверяет локально в реальном времени</span>
+    </div>
+    <textarea id="lintInput" placeholder="Вставь сюда итоговую строку тегов, например: Интерьер Успенского собора в городе Владимире, иконостас, саккос, митра"></textarea>
+    <div class="linter-toolbar">
+      <div class="linter-samples">
+        <button class="btn btn-sm" type="button" data-sample="clean">✅ Чистый пример</button>
+        <button class="btn btn-sm" type="button" data-sample="dirty1">❌ Ошибки (транспорт/еда/гео)</button>
+        <button class="btn btn-sm" type="button" data-sample="dirty2">❌ Ошибки (религия/слова-паразиты)</button>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-sm" id="btnLintCopy" type="button">Копировать</button>
+        <button class="btn btn-sm" id="btnLintClear" type="button">Очистить</button>
+      </div>
+    </div>
+    <div class="linter-results" id="lintResults"></div>
+  </section>
+
+  <section class="panel" id="tablesPanel">
+    <div class="panel-title">
+      <span>📋 Быстрые таблицы сверки (14.12.2026)</span>
+      <button class="btn btn-sm" id="btnCloseTables" type="button">Свернуть</button>
+    </div>
+    <div class="tables-grid">
+      <div class="qtable-card">
+        <h4>7 причин «Битого» (актуально на 09.12.2026)</h4>
+        <table class="qtable">
+          <tr><th>Причина</th><th>Когда ставим</th></tr>
+          <tr><td><b>10</b></td><td>Единственный объект КК &lt;10%, несколько мелких в сумме не набирают 20%</td></tr>
+          <tr><td><b>Нет КК</b></td><td>Нет РКК; флаг/герб; форма полиции; памятник со спины; чучела/гербарии/сушняк; кладки/гнёзда/коконы/куколки насекомых</td></tr>
+          <tr><td><b>Эстетика</b></td><td>Неуместный контент, трупы людей/животных, кровь/кишки, видимое тело при отпевании</td></tr>
+          <tr><td><b>Качество</b></td><td>Сильное размытие (боке), пересвет, завал горизонта, искажение лиц, разрывы, сильные стройлеса, перекрытие</td></tr>
+          <tr><td><b>ИИ</b></td><td>Неправдоподобная ИИ-генерация / компьютерный рисунок (артефакты)</td></tr>
+          <tr><td><b>Наложение</b></td><td>Вотермарки, цифровой текст/стрелки/плашки, постеры к фильмам с текстом, слайды</td></tr>
+          <tr><td><b>Формат</b></td><td>Рыбий глаз, скан плёнки, коллаж, искусственно скруглённые рамки/углы, модульные картины, прозрачный PNG-фон</td></tr>
+        </table>
+      </div>
+
+      <div class="qtable-card">
+        <h4>8 кодов ошибок валидаторов</h4>
+        <table class="qtable">
+          <tr><th>Код</th><th>Расшифровка</th></tr>
+          <tr><td><b>НФ</b></td><td>Неверный фактчекинг (объект, модель, город или личность не те)</td></tr>
+          <tr><td><b>НТ</b></td><td>Некорректная запись тега (регистр, скобки, пробелы, сокращение, формат)</td></tr>
+          <tr><td><b>СИ</b></td><td>Лишняя справочная информация (год снимка, род тока, «блюдо кухни», биография)</td></tr>
+          <tr><td><b>НО</b></td><td>Отправлено в битое, но нужно было описать</td></tr>
+          <tr><td><b>БТ</b></td><td>Размечено то, что не подлежит тегированию (или брак отбора)</td></tr>
+          <tr><td><b>10</b></td><td>Единственный объект &lt;10%, сумма мелких &lt;20%, или пропущен крупный объект</td></tr>
+          <tr><td><b>КК</b></td><td>Нет привязки к РКК (нет завода, народности, рода войск, модели)</td></tr>
+          <tr><td><b>ВМ</b></td><td>Пропущена вотермарка / цифровое наложение</td></tr>
+        </table>
+      </div>
+
+      <div class="qtable-card">
+        <h4>Православные облачения и саны</h4>
+        <table class="qtable">
+          <tr><th>Сан / Чин</th><th>Ключевые маркеры &amp; тег</th></tr>
+          <tr><td><b>Священник / Иеромонах</b></td><td><b>Фелонь (без рукавов!)</b> + епитрахиль (+ клобук у монаха). <code>Облачение православного иеромонаха, ряса, клобук, фелонь, епитрахиль</code></td></tr>
+          <tr><td><b>Архиерей (епископ, архиеп., митр., Патриарх)</b></td><td><b>Саккос (широкие рукава!)</b> + омофор на плечах + митра/куколь. Указывать точный сан; у Патриархов мирское имя в скобки НЕ пишем</td></tr>
+          <tr><td><b>Диакон / Иподиакон</b></td><td><b>Стихарь</b> (прямой с рукавами) + длинный <b>орарь</b> (на левом плече или крестом)</td></tr>
+          <tr><td><b>Тавтология цвета</b></td><td>Либо <code>голубое богослужебное облачение православного иеромонаха, фелонь...</code>, либо на общем плане только <code>голубое богослужебное облачение</code> — вместе НЕ писать!</td></tr>
+          <tr><td><b>Иконы</b></td><td>Род. падеж БЕЗ кавычек (<code>икона Покрова Пресвятой Богородицы</code>); им. падеж В КАВЫЧКАХ (<code>икона Божией Матери «Знамение»</code>); согласованные без кавычек (<code>Казанская икона Божией Матери</code>)</td></tr>
+        </table>
+      </div>
+
+      <div class="qtable-card">
+        <h4>Деревья и флора (актуально 11.2026)</h4>
+        <table class="qtable">
+          <tr><th>БЕРЁМ</th><th>НЕ БЕРЁМ (Нет КК)</th></tr>
+          <tr><td>Берёза (даже зимой), верба (ива козья и с почками), плодово-ягодные, рябина, калина, черёмуха, бузина, <b>липа</b>, <b>мимоза (акация серебристая)</b>, <b>каштан</b>, <b>ореховые</b></td><td>Ель, сосна, лиственница, шишки ели, дуб, жёлуди, клён, осина, ольха, сакура, пальмы</td></tr>
+          <tr><td>Хвойные деревья: <b>ТОЛЬКО кедр</b> (кедр сибирский / сосна кедровая). Хвойные кустарники (можжевельник) — <b>берём все</b></td><td>Сушняк, сухоцветы, гербарии, срубленные дрова/брёвна, искусственные цветы, отдельный лист рябины без ветки</td></tr>
+          <tr><td>Все травянистые, цветы (и в горшках из наших), споровые, мхи, лишайники, грибы, ядовитые/наркотические (растущие у нас), <b>сухие колосья злаков</b></td><td>Редкая экзотика только из ботсадов и тропиков. Растения берём даже &lt;10%, если чёткие на переднем плане!</td></tr>
+        </table>
+      </div>
+
+      <div class="qtable-card">
+        <h4>Транспорт: наш / спецзаказ vs чужой</h4>
+        <table class="qtable">
+          <tr><th>БЕРЁМ (без слова «советский/российский»)</th><th>НЕ БЕРЁМ</th></tr>
+          <tr><td>Производство РФ/СССР/СНГ (вкл. на экспорт: <code>ET42</code>), спецзаказ для СССР (<code>ЧС</code>, <code>ЧМЭ3</code>, <code>Tatra T3SU</code>, «Аллегро», советские <code>Ikarus</code>, немецкие круизные теплоходы, <code>Зингер</code>, <code>Ундервуд</code>)</td><td>Общемировые иномарки (<code>Boeing</code>, <code>Airbus</code>, <code>ATR</code>, обычные <code>Mercedes</code>/<code>Toyota</code>/<code>Scania</code>) — у них тегаем ТОЛЬКО ливрею/служебное оформление!</td></tr>
+          <tr><td>Официальный ленд-лиз и вооружение СССР/РФ (<code>Грузовик Chevrolet C15A</code>, <code>L-39 «Альбатрос»</code>)</td><td><b>Трофейная</b> военная техника и оружие; гужевые повозки (кроме тройки лошадей); битые/сгнившие, &lt;1/3 авто, сняты 3–4 колеса</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="status-bar">
+    <span id="statusText">Показано: 0</span>
+    <span style="font-size:11.5px;">Клик по зелёному примеру ✅ копирует его в буфер обмена</span>
+  </div>
+
+  <section class="cards-grid" id="cardsGrid"></section>
+</main>
+
+<div class="toast" id="toast">Скопировано</div>
+
+<script>
+const CATEGORIES = [
+  { id: "all", name: "Все разделы" },
+  { id: "selection", name: "1. Отбор, рамки, брак" },
+  { id: "syntax", name: "2. Синтаксис и гео" },
+  { id: "people", name: "3. Люди, мемы, фото" },
+  { id: "media", name: "4. Кино, театр, книги, открытки" },
+  { id: "art", name: "5. Живопись и памятники" },
+  { id: "arch", name: "6. Архитектура и природа" },
+  { id: "religion", name: "7. Религия и православие" },
+  { id: "clothes", name: "8. Одежда, форма, промыслы" },
+  { id: "transport", name: "9. Транспорт и техника" },
+  { id: "food", name: "10. Еда, быт, праздники, игры" },
+  { id: "flora", name: "11. Флора и фауна" }
+];
+
+const CARDS = [
+  // 1. ОТБОР, РАМКИ, БРАК
+  {
+    id: "sel-10-20", cat: "selection", verdict: "nuance", brokenReason: "10",
+    title: "Правило площади 10% (один) и 20% (сумма мелких)",
+    keywords: "площадь процент 10% 20% размер мелкие bounding box откат 9 декабря ливрея поезд",
+    rule: "Один объект КК должен занимать >10% всего кадра (оцениваем визуально по охвату, без вырезания мелких деталей). Несколько различимых мелких (не микроскопических) объектов <=10% каждый берём ТОЛЬКО если именно они в сумме занимают >20%. Исключение: одинокий объект на однородном фоне (напр. 1 монета на столе) и чёткие растения на переднем плане. Один объект + его роспись/ливрея считаются ОДНИМ объектом (не размножаем до 20%); если локомотив <10%, но вагоны в ливрее >10%, тегаем ливрею (+ локомотив).",
+    good: ["Интерьер ~55%, саккос ~15% -> берём", "Несколько книг в сумме ~25% -> 2-3 самых крупных тегом"],
+    bad: ["Маленький крестик 3% у человека на груди (при другом крупном КК не пишем, если сам единственный -> Битое 10)"],
+    source: "Флудилка 09.12.2026 #113466 (Roman) + ОС"
+  },
+  {
+    id: "sel-solid-bg", cat: "selection", verdict: "take",
+    title: "Вырезанные объекты на любом однотонном фоне (не прозрачном!)",
+    keywords: "вырезанный объект белый серый цветной однотонный фон прозрачный png коллаж",
+    rule: "17.11.2026 валидаторы через 5 минут отменили запрет на цветной фон. Вырезанные в редакторе объекты на ЛЮБОМ однотонном фоне (белом, сером, бежевом, цветном) — БЕРЁМ. Но ПРОЗРАЧНЫЙ фон (удалённый фон в PNG) и искусственно наложенная картинка-фон (коллаж) — всегда БИТОЕ.",
+    good: ["Значок, тарелка или монета на ровном сером/бежевом/белом фоне -> берём"],
+    bad: ["Вырезанный предмет на прозрачном фоне (шахматная сетка) -> Битое (Формат)"],
+    source: "Флудилка 17.11.2026 #92542, #92564 (Виктория)"
+  },
+  {
+    id: "sel-blur-numbers-faces", cat: "selection", verdict: "nuance", brokenReason: "Наложение / Качество",
+    title: "Замазанные госномера (БЕРЁМ) vs замазанные лица (БЬЁМ)",
+    keywords: "замазано номер машины госномер лицо блюр размытие редактор",
+    rule: "Замазанные или заблюренные в фоторедакторе госномера автомобилей (например, на Авто.ру) — НЕ брак, БЕРЁМ. Замазанные, закрытые смайлом или размытые в редакторе лица людей — БИТОЕ всегда.",
+    good: ["Автомобиль ГАЗ-21 с замазанным белым прямоугольником номером -> Автомобиль ГАЗ-21"],
+    bad: ["Человек в народном костюме с замазанным лицом -> Битое (Наложение)"],
+    source: "Флудилка 14.11.2026 #90996, 27.11 #99739, 08.12 #112340"
+  },
+  {
+    id: "sel-frames", cat: "selection", verdict: "nuance",
+    title: "Рамка цифровая vs физическая, вид через арку, виньетка",
+    keywords: "рамка есть рамка border true false паспарту багет скан арка стекло сетка виньетка",
+    rule: "Галочку «Есть рамка» ставим ТОЛЬКО на искусственную ровную ЦИФРОВУЮ рамку от угла до угла (однотонную, цветную, с градиентом, даже 1 px, включая две чёрные вертикальные полосы; на арку галочку НЕ ставим!). Физическая рамка (паспарту, багет, стол, край бумаги альбома с тенями/неровностями) -> берём БЕЗ галочки. Вид через арку (с 13.11.2026), виньетку, съёмку через стекло/сетку — БЕРЁМ без галочки.",
+    good: ["Чёрные полосы по бокам скриншота кадра -> border=true", "Скан старого фото в альбоме с текстурой бумаги -> border=false", "Храм, снятый через арку ворот -> border=false"],
+    bad: ["Ставить галочку «Есть рамка» на деревянную раму картины или паспарту"],
+    source: "Флудилка 06.11 #82781, 13.11 #89658 (Lulykebab)"
+  },
+  {
+    id: "sel-rounded", cat: "selection", verdict: "broken", brokenReason: "Формат",
+    title: "Закруглённые рамки/углы и круглые портреты",
+    keywords: "скругленные углы круглая рамка портрет формат скан",
+    rule: "Картинки с искусственно добавленными в редакторе закруглёнными рамками или скруглёнными углами — БИТОЕ (Формат). Исключения (БЕРЁМ): 1) круглый портрет человека на белом фоне; 2) естественные скругления на старом физическом скане открытки/фото; 3) виньетка.",
+    good: ["Круглый портрет писателя на чистом белом фоне -> берём (border=false)"],
+    bad: ["Фото храма с искусственно закруглёнными углами -> Битое (Формат)"],
+    source: "Флудилка 22.10 #70409 (Lulykebab), 28.11 #100989"
+  },
+  {
+    id: "sel-watermarks-text", cat: "selection", verdict: "broken", brokenReason: "Наложение",
+    title: "Вотермарки и наложения vs «родные» надписи",
+    keywords: "вотермарка водяной знак текст надпись слайд заголовок диафильм ручка штемпель логотип тв",
+    rule: "Любой цифровой текст, слайд с заголовком над фото, дата, размер px, стрелка, плашка сайта или логотип ТВ-канала (Первый, НТВ) поверх фото, а также распечатанная самодельная страница Word — БИТОЕ (Наложение). НЕ считаются наложением: рукописная пометка ручкой на старом фото, текст в кадре советского диафильма, оригинальный текст открытки/книги/альбома/газеты, титры мультфильма, печать/штемпель на марке, физическая табличка, подпись художника на картине.",
+    good: ["Надпись чернилами на уголке дореволюционного фото или штемпель на марке -> берём"],
+    bad: ["Фиолетовый слайд с заголовком «Вокальная деятельность Ф.И. Шаляпина» -> Битое (Наложение)"],
+    source: "Флудилка 14.10 #64555, 25.11 #98888 (Виктория)"
+  },
+  {
+    id: "sel-screens-banners", cat: "selection", verdict: "broken", brokenReason: "Нет КК / Формат",
+    title: "РКК с экранов (ТВ, телефон) и физические баннеры",
+    keywords: "экран телевизор смартфон монитор проектор баннер вывеска хохлома березы",
+    rule: "Объекты РКК НА ЭКРАНЕ (телефона, ТВ, монитора, проектора на сцене) НЕ берём; если единственный РКК показан с экрана — БИТОЕ (кроме кадра самой известной ТВ-передачи целиком). На физических БАННЕРАХ берём ТОЛЬКО: 1) крупный федеральный логотип; 2) известный советский агитплакат; 3) георгиевскую ленту; 4) традиционный узор (напр. хохломской узор). Берёзы, храмы и прочие картинки на баннерах не берём!",
+    good: ["На физическом уличном баннере крупный хохломской узор -> Хохломской узор"],
+    bad: ["Портрет Путина на экране смартфона или берёза, нарисованная на уличном баннере -> Битое"],
+    source: "Флудилка 26.10 #74935 (Виктория), 08.12 #112345"
+  },
+  {
+    id: "sel-collages-scans", cat: "selection", verdict: "nuance", brokenReason: "Формат",
+    title: "Коллажи, склейки, размытые поля vs сканы и альбомы",
+    keywords: "коллаж склейка два фото скан разворот альбом госкаталог",
+    rule: "Цифровые коллажи (склейки 2+ фото через полосу, размножение Ctrl+C/V, вклеенные люди поверх другого фона, боковые поля с размытой копией кадра) — БИТОЕ (Формат). НО сканы страниц альбома с фото, развороты книг и групповая музейная оцифровка нескольких предметов на одном едином снимке (как в Госкаталоге) — БЕРЁМ.",
+    good: ["Три советских значка, сфотографированных вместе на одной подложке для каталога -> берём"],
+    bad: ["Две фотографии церкви слева и справа, разделённые белой полосой -> Битое (Формат)"],
+    source: "Флудилка 06.09 #24497, 20.11 #95594 (Виктория)"
+  },
+  {
+    id: "sel-attention-back", cat: "selection", verdict: "broken", brokenReason: "Качество / Нет КК",
+    title: "Перетягивание внимания, вид со спины, вверх дном",
+    keywords: "позируют незнакомцы перетягивание внимания со спины сзади вверх дном тарелка",
+    rule: "Если на переднем плане позируют в камеру (улыбаются, машут) неизвестные люди, перетягивая внимание и перекрывая улицу/здание/деревья — БИТОЕ. Вид строго СО СПИНЫ запрещён для людей, народных костюмов, военной формы, облачений и фигуративных памятников. Также БЬЁМ тарелки ВВЕРХ ДНОМ. Для ваз, круговых и абстрактных памятников запрета «со спины» нет.",
+    good: ["Люди идут спиной, но не закрывают памятник спереди; или круговая абстрактная стела"],
+    bad: ["Улыбающиеся туристы крупным планом на фоне размытой улицы; памятник Пушкину строго со спины -> Битое"],
+    source: "Флудилка 26.10 #74563, 17.11 #92971, 23.11 #97753"
+  },
+  {
+    id: "sel-horizon-blur-fisheye", cat: "selection", verdict: "broken", brokenReason: "Качество / Формат",
+    title: "Размытие (боке), завал горизонта, рыбий глаз, отзеркаливание",
+    keywords: "размытие боке расфокус завал горизонт рыбий глаз фишай перевернутое отзеркаленное",
+    rule: "Сильное размытие (боке) самого объекта РКК (когда храм/здание за людьми расплывается и угадывается не однозначно) — БИТОЕ (Качество). Сильный завал горизонта (>3–5°) на пейзаже/сцене/здании — БИТОЕ (Качество), но лёгкий завал у артиста, животного или в наклонной архитектуре (Малая земля) допускается. «Рыбий глаз» (дуговые фасады) — БИТОЕ (Формат). Перевёрнутые и отзеркаленные фото — БЕРЁМ.",
+    good: ["Блики фар или лёгкая цветокоррекция, не перекрывающие объект РКК -> берём"],
+    bad: ["Сильно размытый купол храма за портретом незнакомого человека -> Битое (Качество)"],
+    source: "Флудилка 09.09 #26507, 01.11 #79781 + ОС"
+  },
+  {
+    id: "sel-territory", cat: "selection", verdict: "nuance",
+    title: "География РКК: СССР/СНГ берём, соцлагерь и Аляску — нет",
+    keywords: "территория страна ссср снг прибалтика эстония латвия литва украина грузия армения беларусь болгария польша турция аляска",
+    rule: "Берём культурный код России, Российской империи, СССР и всех 15 бывших республик СССР/СНГ (включая Прибалтику, Украину, Грузию, Молдову, Приднестровье). Страны бывшего соцлагеря (Польша, Болгария, Венгрия, Чехия, ГДР), Турция (в т.ч. гора Арарат!) и утраченные территории (Аляска) — НЕ берём. Привязка к территории критична для архитектуры, памятников и природы; наши техника/одежда/православие допустимы везде (если нет пальм/чужой экзотики).",
+    good: ["Собор Александра Невского в городе Таллине", "Советский грузовик на параде в Монголии (без указания Монголии)"],
+    bad: ["Православный храм в Болгарии; гора Арарат (даже снятая из Еревана); крепость на Аляске -> Битое (Нет КК)"],
+    source: "Флудилка 03.12 #106006, 04.12 #107973, 14.12 #118167"
+  },
+  {
+    id: "sel-flags-logos", cat: "selection", verdict: "nuance", brokenReason: "Нет КК",
+    title: "Флаги, гербы (БЬЁМ), георгиевская лента и логотипы (БЕРЁМ)",
+    keywords: "флаг герб триколор знамя георгиевская лента логотип бренд ржд сбер яндекс магнит",
+    rule: "ВСЕ флаги и гербы (государств, регионов, ВМФ, ведомств) — НЕ берём (если нет других КК — Битое «Нет КК»; если есть другие КК — флаги можно не писать). Георгиевская лента — народный символ, БЕРЁМ (в т.ч. на баннерах). Логотипы — берём ТОЛЬКО широко известные федеральные/межрегиональные бренды РФ и СНГ от 10% (РЖД, Аэрофлот, Сбер, Яндекс, Почта России, Магнит, S7); локальные фирмы и «Московский транспорт» — НЕ берём.",
+    good: ["Логотип компании «Сбер»", "Георгиевские ленты"],
+    bad: ["Один российский триколор или герб в кадре -> Битое (Нет КК)", "Логотип локальной городской аптеки -> Битое (Нет КК)"],
+    source: "Флудилка 19.10 #67853, 14.11 #90889, 30.11 #101626"
+  },
+
+  // 2. СИНТАКСИС И ГЕО
+  {
+    id: "syn-case-comma", cat: "syntax", verdict: "nuance",
+    title: "Регистр, запятые, союз «и», лимит 3–4 тега, 1 объект = 1 тег",
+    keywords: "регистр заглавная строчная запятая точка и союз пробел количество лимит теги",
+    rule: "Строго через запятую с пробелом, без пробелов по краям (точка в конце не обязательна). ТОЛЬКО первое слово первого тега с заглавной; последующие теги с нарицательных слов — со строчной (собор, церковь, храм, интерьер, теплоход, растения, животные). Имена собственные, аббревиатуры (СССР, РФ, РККА, МЧС) и «Патриарх Московский и всея Руси» всегда с заглавной. Союз «и» можно ВНУТРИ 1 тега (советский и российский, два автора), но нельзя вместо запятой между тегами! Для скоплений (полка книг, строй самолётов) достаточно 3–4 самых крупных тегов.",
+    good: ["Интерьер Успенского собора в городе Владимире, иконостас, паникадило", "Книга «...» писателей Елены Кебабы, Марины Ким и Виталия Генеральского"],
+    bad: ["Электровоз ЭП2К с фирменным оформлением РЖД (надо 2 тега через запятую)", "Самовар, Березы, Собор (2-е и 3-е с заглавной!)"],
+    source: "Флудилка 23.11 #97864, 03.12 #107116, 12.12 #117717"
+  },
+  {
+    id: "syn-brackets", cat: "syntax", verdict: "broken", brokenReason: "НТ / СИ",
+    title: "Скобки (...), синонимы, инициалы и единственное число",
+    keywords: "скобки синонимы перевод инициалы единственное множественное число форма наличник",
+    rule: "В наших рабочих тегах скобки (...) и вторые альтернативные названия через «/», «—» или «или» ЗАПРЕЩЕНЫ — оставляй одно чистое официальное название. Инициалы у людей запрещены (только полные Имя Фамилия или ФИО); инициалы допустимы ТОЛЬКО внутри официального названия учреждения/здания (МХТ имени А. П. Чехова, Доходный дом Т. М. Любищевой). Один объект на фото НЕЛЬЗЯ писать во множественном числе; слово «форма» всегда в ед. числе, наличник одного окна — в ед. числе.",
+    good: ["Трамвай 71-605", "Военная форма ВДВ РФ (даже если на фото 10 солдат)", "Московский Художественный театр имени А. П. Чехова"],
+    bad: ["Тумановские игрушки (детские игрушки из красной глины)", "Патриарх Кирилл (Владимир Михайлович Гундяев)", "Самовар, русские самовары (если он один)"],
+    source: "Флудилка 23.10 #71926, 28.11 #100597 + валидатор моста"
+  },
+  {
+    id: "syn-stop-words", cat: "syntax", verdict: "broken", brokenReason: "НТ / СИ",
+    title: "Запрещённые слова-паразиты и лишняя справочная информация (СИ)",
+    keywords: "слова-паразиты справка си традиционное блюдо кухни под названием работы художника фасад ландшафт бывший дореволюционная фрагмент аверс реверс",
+    rule: "За каждое лишнее слово валидатор проверяет фактчекинг и может поставить СИ/НТ. НИКОГДА не пиши: «традиционное блюдо ... кухни», «под названием», «изображение», «работы художника», «бывший» (президент), «дореволюционная» (только «открытка Российской империи»), «ленд-лизовский», «по заказу», «фасад здания», «ландшафт», «панорама города», «руины/разрушенная» (у руин ОКН), «фрагмент/часть» (у картин), «аверс/реверс/оборотная сторона», «экспонат музея», «детская фотография» (без фотографа), «в стране Латвии», род тока поезда, латынь, лишний год снимка.",
+    good: ["Борщ", "Город Москва", "Открытка Российской империи «...»", "В городе Даугавпилсе в Латвии"],
+    bad: ["Традиционное блюдо русской кухни борщ", "Картина работы художника Шишкина под названием «Рожь»", "Аверс монеты, панорама города Москвы"],
+    source: "Флудилка 09.11 #85796, 04.12 #107748, 14.12 #118002"
+  },
+  {
+    id: "syn-geo-format", cat: "syntax", verdict: "nuance",
+    title: "Геопривязка: родовые слова, порядок, область и склонение топонимов",
+    keywords: "гео город село деревня поселок республика область склонение Мытищи Рогачи Вязники Пушкино Заречное водоем река",
+    rule: "1) Родовое слово полностью: в городе, в селе, в деревне, в посёлке, в республике (НИКАКИХ г., с., пгт. и скобок!). 2) Порядок от малого к большому: «в деревне X Y района Z области». 3) К областным центрам и уникальным городам область НЕ дублируй («в городе Брянске», НЕ «в городе Брянске Брянской области»); к сёлам и мелким/одноимённым городам область/республика обязательны. 4) Локацию повторяй для КАЖДОГО здания в кадре; к технике и праздникам локацию НЕ пиши! 5) Не склоняются при родовом слове: топонимы мн. ч. (в городе Мытищи, в селе Рогачи, в городе Вязники), на -о/-ое (в городе Пушкино, в селе Заречное) и несовпадающего рода (в деревне Ленинский).",
+    good: ["Церковь Рождества Христова в городе Мытищи", "Здание в городе Брянске", "Церковь в селе Заречное Рузаевского района Республики Мордовия"],
+    bad: ["Всехсвятский собор (Кирово-Чепецк)", "Церковь в городе Мытищах", "Здание в городе Калининграде Калининградской области"],
+    source: "Флудилка 23.10 #71515, 03.11 #80589, 10.12 #114180"
+  },
+  {
+    id: "syn-geo-exceptions", cat: "syntax", verdict: "nuance",
+    title: "Уникальные локации без города и привязка рек/озёр",
+    keywords: "красная площадь казанский кремль московская синагога река большая нева озеро байкал",
+    rule: "Если объект уникален (Красная площадь, Колокольня Ивана Великого, Зимний дворец) или уже содержит топоним-прилагательное (Московский Кремль, Московская хоральная синагога, Казанский кремль), дублировать город не нужно (но не ошибка). К рекам и озёрам локация и точное русло по карте ОБЯЗАТЕЛЬНЫ («река Большая Нева» у Стрелки ВО — за просто «Нева» давали НФ!). При нескольких значениях названия уточняй тип, но без тавтологии («Площадь Красная площадь» — нельзя!).",
+    good: ["Красная площадь", "Московская хоральная синагога", "Река Большая Нева в городе Санкт-Петербурге", "Озеро Байкал в Иркутской области"],
+    bad: ["Площадь Красная площадь в городе Курске", "Московская хоральная синагога в городе Москве (избыточно)"],
+    source: "Можно_Нельзя + Флудилка 03.11 #80598–80603"
+  },
+
+  // 3. ЛЮДИ, МЕМЫ, ФОТО
+  {
+    id: "ppl-famous", cat: "people", verdict: "take",
+    title: "Известные персоны, одна профессия и гражданство",
+    keywords: "люди персоны известные профессия гражданство депардье шейк родственники маска",
+    rule: "Берём известных личностей с гражданством РФ/СССР/РИ/постСССР (много статей, Википедия; даже уехавших вроде Ирины Шейк или получивших гражданство вроде Жерара Депардье; популярные иностранцы без гражданства вроде Марина Влади/Челентано — нет). Перед ФИ/ФИО обязательно ОДНА профессия/должность (не «врач и фотограф»!). Родственники звёзд без своих заслуг, обычные колхозники, люди в ковидной маске или со спины — НЕ берём. Личность никогда не угадывай по похожести — только фотопоиск/подпись!",
+    good: ["Российский государственный деятель Владимир Владимирович Путин", "Грузинский писатель Нодар Думбадзе", "Актриса Татьяна Клюева в роли царевны Варвары-красы"],
+    bad: ["Врач и фотограф Иван Петров", "Мать Юрия Гагарина Анна Тимофеевна Гагарина", "Обычная доярка (без известности)"],
+    source: "Флудилка 06.11 #82765, 18.11 #93704, 08.12 #112354"
+  },
+  {
+    id: "ppl-memes", cat: "people", verdict: "take",
+    title: "Герои русских мемов (правило от 08.12.2026)",
+    keywords: "мем мемы герой мема на донышке",
+    rule: "Берём известных героев русских мемов (наше гражданство, много статей в сети, легко гуглится). Используй точный шаблон из закрепа Виталия или проверенные образцы из таблицы Можно/Нельзя.",
+    good: ["Диана Шурыгина из русского мема «На донышке»", "Русский мем «На донышке»"],
+    bad: ["Случайный мем с неизвестным иностранцем -> Битое (Нет КК)"],
+    source: "Флудилка закреп 08.12.2026 #112319 + Можно_Нельзя"
+  },
+  {
+    id: "ppl-photographers", cat: "people", verdict: "nuance",
+    title: "Авторская фотография и ч/б фото (обновление 20.11.2026)",
+    keywords: "фотограф фотография снимок ч/б халдей пришвин веденисов ателье russiainphoto приоритет",
+    rule: "Если на фото есть объекты КК + известный фотограф (обновление 20.11.2026): можно тегать либо объекты КК, либо авторский снимок фотографа, либо оба варианта (но если выбрано правило авторского фото в нашем мосту — остаётся один тег снимка). Известность фотографа проверяй статьями/выставками/Википедией (любители с 1 ссылкой на russiainphoto и фотоателье — НЕ берём!). Профессия может быть «писатель/художник/купец», если их фото известны. Слово «фотография» БЕЗ известного автора писать запрещено!",
+    good: ["Фотография советского фотокорреспондента Евгения Ананьевича Халдея «Знамя Победы над Рейхстагом»", "Фотография советского писателя Михаила Михайловича Пришвина"],
+    bad: ["Детская фотография Владимира Набокова (без фотографа)", "Фотография русского фотографа (без имени)"],
+    source: "Флудилка 09.10 #62620, 06.11 #82797, 20.11 #95968"
+  },
+
+  // 4. КИНО, ТЕАТР, КНИГИ, ОТКРЫТКИ
+  {
+    id: "med-theater", cat: "media", verdict: "nuance",
+    title: "Спектакли, балет, опера, кукольный театр и цирк (10.12.2026)",
+    keywords: "спектакль театр балет пьеса режиссер труппа сцена кукольный мюзикл цирк концерт хор",
+    rule: "Название спектакля обязательно. Указывай привязку ОДНИМ способом в порядке убывания важности (и нарастания риска ошибки): 1) по пьесе автора -> 2) режиссёра -> 3) труппы театра -> 4) на сцене театра (ТОЛЬКО если сама сцена/интерьер зала хорошо видны!). Актёров выноси отдельным тегом. Малоизвестные школьные постановки — Битое. Концерты не тегаем: тегаем известный коллектив/хор + народные костюмы.",
+    good: ["Спектакль «Горе от ума» по пьесе писателя Александра Сергеевича Грибоедова", "Спектакль «Горе от ума» режиссёра Олега Николаевича Ефремова"],
+    bad: ["Сцена из спектакля (без названия и привязки к РКК)", "На сцене Большого театра (когда виден только крупный план лица актёра)"],
+    source: "Флудилка закреп 10.12.2026 #114092 + Mary Kim #114010"
+  },
+  {
+    id: "med-foreign-stage-film", cat: "media", verdict: "take",
+    title: "Зарубежные постановки и экранизации по нашим произведениям (30.10.2026)",
+    keywords: "зарубежный спектакль балет фильм сериал персонаж чайковский лебединое озеро",
+    rule: "Разница между театром и кино (правка от 30.10 / 06.11): 1) Зарубежные СПЕКТАКЛИ, оперы и балеты по нашему произведению (даже с зарубежными актёрами, режиссёром и театром) — БЕРЁМ целиком как произведение! 2) Из зарубежных ФИЛЬМОВ, сериалов и мультфильмов по нашему произведению — тегаем ТОЛЬКО персонажа из нашего произведения (без зарубежного фильма и актёров).",
+    good: ["Балет Петра Ильича Чайковского «Лебединое озеро»", "Персонаж Анна Каренина из романа Льва Николаевича Толстого «Анна Каренина»"],
+    bad: ["Актёр Джуд Лоу, фильм «Анна Каренина» -> Битое / ошибка"],
+    source: "Флудилка 30.10.2026 #77290 (FWD Виктория) + 1.txt"
+  },
+  {
+    id: "med-cinema-mult", cat: "media", verdict: "take",
+    title: "Фильмы, сериалы, мультфильмы и ТВ-передачи",
+    keywords: "фильм сериал мультфильм кадр персонаж тв телепередача три кота слова пацана ну погоди",
+    rule: "Если это КАДР и первым тегом указано само произведение, повторять его после каждого персонажа/актёра не нужно. Если персонаж ВНЕ кадра (вырезан, на другом фоне, игрушка), привязку к произведению пишем обязательно. Официальные заставки («Ералаш») и популярные общероссийские ТВ-шоу («Угадай мелодию») берём.",
+    good: ["Советский мультфильм «Трое из Простоквашино», персонаж кот Матроскин, персонаж пёс Шарик", "Сериал «Слово пацана. Кровь на асфальте»"],
+    bad: ["Персонажи мультфильма «Ну, погоди!» (обобщение запрещено)", "Неканонический/фанатский образ персонажа"],
+    source: "Флудилка 23.10 #71686 + Можно_Нельзя"
+  },
+  {
+    id: "med-diafilm", cat: "media", verdict: "take",
+    title: "Советские диафильмы (25.11.2026)",
+    keywords: "диафильм текст кадр иллюстрация гдр венгрия",
+    rule: "Берём ТОЛЬКО советские диафильмы (ГДР, Венгрия, Чехословакия — Битое!). Текст внутри кадра диафильма — НЕ наложение, берём! Если известны только инициалы художника — пишем без автора; если кадр взят из кинофильма — тегаем как диафильм + известных актёров.",
+    good: ["Иллюстрация к кадру советского диафильма «Приключения Незнайки» художника Леонида Викторовича Владимирского", "Кадр из советского диафильма «Комсомол — надёжный помощник коммунистической партии, её непосредственный резерв»"],
+    bad: ["Считать субтитры в кадре диафильма наложением текста"],
+    source: "Флудилка 25.11.2026 #98861, #98939 (Виктория)"
+  },
+  {
+    id: "med-posters", cat: "media", verdict: "nuance", brokenReason: "Наложение",
+    title: "Советские агитплакаты (БЕРЁМ) vs постеры к фильмам (БЬЁМ)",
+    keywords: "плакат агитплакат постер афиша фильм сериал",
+    rule: "Советские агитационные плакаты БЕРЁМ (даже если автор неизвестен — тогда без автора). А вот постеры и афиши к фильмам/сериалам с наложенным текстом и коллажами — БИТОЕ (Наложение), исключение только если постер представляет собой чистый кадр без текста и коллажа.",
+    good: ["Советский плакат «Частушкой по макушке. Агитплакат № 595» художника Виктора Ивановича Говоркова"],
+    bad: ["Афиша/постер к современному или советскому фильму с текстом и коллажом -> Битое (Наложение)"],
+    source: "Флудилка 27.10 #75470 (Виктория), 04.12 #108168"
+  },
+  {
+    id: "med-books-news", cat: "media", verdict: "nuance",
+    title: "Книги, иллюстрации, газеты и журналы (что берём / бьём)",
+    keywords: "книга обложка разворот иллюстрация арт газета журнал ноты энциклопедия корешок издательство серия",
+    rule: "БЕРЁМ: подарочные/красивые издания наших авторов (указываем серию/издательство, если видно), развороты с портретом известной личности БЕЗ сплошного текста, известные советские/современные газеты и журналы БЕЗ сплошного текста, детализированные арты/иллюстрации с ярким КК даже без автора (пиши «к книге», не «к произведению»). НЕ БЕРЁМ: скучные однотонные обложки, корешки, ноты, страницы энциклопедий/книг со сплошным текстом, детские «каляки-маляки».",
+    good: ["Иллюстрация художника Владислава Твардовского на обложке детской сказки Корнея Чуковского «Федорино горе»", "Подарочный сборник «Классические повести» из серии «Золотой век российской прозы»"],
+    bad: ["Учебник или роман со сплошным текстом на развороте; нотный лист Чайковского -> Битое"],
+    source: "Флудилка 15–16.09 #33874, 28.10 #75869, 21.10 #69504"
+  },
+  {
+    id: "med-postcards-records", cat: "media", verdict: "nuance",
+    title: "Открытки (Российской империи, СССР) и грампластинки",
+    keywords: "открытка дореволюционная российская империя зарубин пластинка грампластинка мелодия спички",
+    rule: "Слово «дореволюционная» ЗАПРЕЩЕНО — пиши «Открытка Российской империи «...»». Слово «открытка» обязательно (нельзя заменить его только объектом с открытки; крупные объекты КК с неё дописывай дополнительно). Для советских открыток пиши название и художника («Владимира Ивановича Зарубина»). Грампластинки (и их конверты) и спичечные коробки (не отдельные вырезанные этикетки!) — БЕРЁМ.",
+    good: ["Почтовая открытка Российской империи «Привет из Москвы»", "Советская открытка «С Новым годом!» художника Владимира Ивановича Зарубина"],
+    bad: ["Дореволюционная почтовая открытка... (ошибка НТ!)", "Назвать открытку просто «Церковь...» без слова «открытка»"],
+    source: "Флудилка 23.11 #97799, 10.12 #113766 + ОС 04.12"
+  },
+  {
+    id: "med-money-medals", cat: "media", verdict: "nuance",
+    title: "Монеты, банкноты, марки, ордена и медали",
+    keywords: "монета купюра банкнота марка медаль орден значок год номинал аверс реверс оборотная",
+    rule: "Тегаем САМ предмет (сюжет/здание, нарисованные на деньгах или марках, отдельными тегами НЕ пишем!). Обязательна эпоха/страна для неуникальных названий (Российской империи / советская / российская — просто «монета» ошибка КК!). Год и номинал пишем ТОЛЬКО если они реально видны на предмете в кадре! Слов «аверс / реверс / оборотная сторона» НЕ пишем; нечитаемый реверс медали без уникальных признаков — БИТОЕ. Иностранные награды и личные вещи (даже Романовых, вроде «Очков Прокофьева») — НЕ берём.",
+    good: ["Медаль «70 лет Вооружённых Сил СССР»", "Денежная купюра Банка России номиналом 100 рублей", "Советские почтовые марки из серии «...»"],
+    bad: ["Аверс юбилейной серебряной монеты 1995 года (когда на фото года нет, а металл — СИ!)", "Очки композитора Сергея Прокофьева"],
+    source: "Флудилка 19.11 #94963, 12.12 #115819 + Можно_Нельзя"
+  },
+
+  // 5. ЖИВОПИСЬ И ПАМЯТНИКИ
+  {
+    id: "art-paintings", cat: "art", verdict: "nuance",
+    title: "Картины наших художников (автор + название + пол)",
+    keywords: "картина этюд гравюра художник художница автор название шишкин",
+    rule: "Обязательны: слово «картина» (или «этюд»/«гравюра»), пол «художника/художницы», полные ФИО известного автора (Союз художников, статьи, выставки; с инициалами или любителей — Битое) И название в кавычках (если название гуглится, пропуск — ошибка!). Фрагмент картины пишем как целую картину без слов «фрагмент/часть». На картине нашего художника крупные объекты РКК (если не в названии) можно добавить, на картине неизвестного — только объекты РКК без слова «картина».",
+    good: ["Картина художника Ивана Ивановича Шишкина «Утро в сосновом лесу»", "Картина художника Александра Михайловича Герасимова «Ленин на трибуне»"],
+    bad: ["Картина Ивана Ивановича Шишкина (без названия!)", "Фрагмент картины работы художника В. М. Васнецова «Богатыри»"],
+    source: "Флудилка 21.10 #69557, 24.11 #98222, 09.12 #112973"
+  },
+  {
+    id: "art-foreign-painting", cat: "art", verdict: "take",
+    title: "Картины зарубежных художников с нашим РКК",
+    keywords: "зарубежный иностранный художник доу барклай де толли гравюра кремль",
+    rule: "Начинаем тег с НАШЕГО объекта РКК, а не со слова «Картина» (и национальность иностранного художника не пишем). Если на картине зарубежного художника нет нашего РКК — БИТОЕ.",
+    good: ["Русский военачальник Михаил Богданович Барклай де Толли на картине художника Джорджа Доу", "Екатерининский дворец в городе Москве на гравюре «Вид современного дворца в Москве» художника Мишеля Франсуа Дамама-Демартре"],
+    bad: ["Картина английского художника Джорджа Доу..."],
+    source: "Флудилка 30.10 #77296, 09.12 #112978"
+  },
+  {
+    id: "art-repro-vs-copy", cat: "art", verdict: "nuance",
+    title: "Репродукция vs ручная перерисовка (срисовка)",
+    keywords: "репродукция срисовка копия перерисовка васнецов богатыри левитан",
+    rule: "Типографская/холстовая РЕПРОДУКЦИЯ оригинала 1-в-1 — указываем автора оригинала («Репродукция картины «Золотая осень» художника Исаака Ильича Левитана» или «Картина...»). Если же это РУЧНАЯ ПЕРЕРИСОВКА (копия с отличиями) неизвестного автора — приписывать имя оригинального художника КАТЕГОРИЧЕСКИ НЕЛЬЗЯ! Тегай только объекты РКК на ней («Богатыри») или бей, если КК нет.",
+    good: ["Репродукция картины «Золотая осень» художника Исаака Ильича Левитана", "Книга с репродукцией картины..."],
+    bad: ["Писать «Картина Виктора Васнецова «Богатыри»» для любительской перерисовки маслом"],
+    source: "Флудилка 14.10 #64710–64745 (FWD Lulykebab)"
+  },
+  {
+    id: "art-fresco-mosaic", cat: "art", verdict: "nuance",
+    title: "Фрески и мозаики (название обязательно)",
+    keywords: "фреска фрески роспись мозаика рублёв собор сюжет",
+    rule: "ЗАПРЕЩЕНО писать голые «фреска» или «фрески» без названия! Обязательно подтверждаем сюжет/название в кавычках (и автора/храм, если известны). Если на общем плане интерьера храма отдельные фрески не определяются по названию — не пиши голый тег «фрески», опиши сам интерьер и крупные читаемые объекты.",
+    good: ["Фреска «Страшный суд» Андрея Рублёва в Успенском соборе в городе Владимире", "Православная фреска с образом Феофана Грека"],
+    bad: ["Интерьер Успенского собора в городе Владимире, фрески (голый тег без названия!)"],
+    source: "Флудилка + правила чата разметки"
+  },
+  {
+    id: "art-murals-garden", cat: "art", verdict: "take",
+    title: "Муралы, садовые скульптуры и ростовые куклы (но не косплей!)",
+    keywords: "мурал граффити булгаков садовая скульптура ростовая кукла чебурашка косплей макет диорама",
+    rule: "БЕРЁМ: муралы (+ обязательно город), садовые скульптуры и ростовые куклы с нашими персонажами/символами (Чебурашка, Волк, матрёшка, самовар), детальные макеты и 3D-модели наших зданий/памятников/техники (обязательно с префиксом «Макет / Модель / 3D модель»). НЕ БЕРЁМ: любительский косплей (Буратино/Мальвина), временные инсталляции, фанерные вырезки, демонтированные памятники, плоские мемориальные доски без крупного барельефа.",
+    good: ["Мурал с изображением писателя Михаила Афанасьевича Булгакова в городе Москве", "Садовая скульптура персонажа Чебурашки из детской повести писателя Эдуарда Успенского «Крокодил Гена и его друзья»", "Макет города-крепости Свияжска"],
+    bad: ["Костюмы косплея Буратино и Мальвины; временная арт-инсталляция в парке -> Битое"],
+    source: "Флудилка 26–28.10 #74970, #75828, #76007"
+  },
+  {
+    id: "art-monuments-fire", cat: "art", verdict: "nuance",
+    title: "Памятники, Вечный огонь и скульптуры (название обязательно)",
+    keywords: "памятник скульптура вечный огонь мемориал монумент ленин могила надгробие",
+    rule: "Для любого памятника (вкл. советские парковые статуи и Ленина) и Вечного огня ОБЯЗАТЕЛЬНО найти официальное название и локацию. Безымянные парковые скульптуры и Вечный огонь без названия мемориала — БИТОЕ. Могилы и плоские надгробия не берём (кроме известных объёмных надгробных памятников с барельефами). Памятники со спины и за рубежом (вне постСССР) — БИТОЕ.",
+    good: ["Памятник Владимиру Маяковскому в городе Новокузнецке", "Жанровая скульптура «Яркость» проекта «Вятские кикиморы» в городе Кирове", "Мемориал «Вечный огонь» в городе ..."],
+    bad: ["Вечный огонь (без названия мемориала и города)", "Безымянная гипсовая статуя пионера в парке"],
+    source: "Флудилка 11.10 #63072, 15.11 #91421 + Можно_Нельзя"
+  },
+
+  // 6. АРХИТЕКТУРА И ПРИРОДА
+  {
+    id: "arch-buildings", cat: "arch", verdict: "nuance",
+    title: "Какие здания берём и какие бьём (отели, ДК, школы, панельки)",
+    keywords: "здание дом отель гостиница дк школа больница хрущевка панельный сталинский ампир окн метро припять",
+    rule: "БЕРЁМ: ОКН/памятники архитектуры, достопримечательности (минимум региональные), современные здания с яркой уникальной архитектурой (Москва-Сити, Ельцин-центр), сталинский ампир, советские панельки, хрущёвки («Советский жилой дом «хрущёвка»»), красивые въездные стелы, уникальные парадные и красивые станции метро (с лепниной/мозаикой), питерские дворики, исторические улицы и набережные. НЕ БЕРЁМ: обычные школы, суды, больницы, типовые ЖК и отели, сельские ДК и библиотеки, сайдинг, центральную площадь Припяти.",
+    good: ["Советский панельный дом", "Советский жилой дом «хрущёвка»", "Здание в стиле сталинского ампира", "Историческое здание на улице Ленина в городе Калуге"],
+    bad: ["Типовой сельский ДК в обшивке из профлиста; обычная гостиница; голый фрагмент стены с окном"],
+    source: "Флудилка 26.10 #74814, 12.11 #88838, 27.11 #99882"
+  },
+  {
+    id: "arch-ruins-scaffolds", cat: "arch", verdict: "nuance", brokenReason: "Качество",
+    title: "Руины ОКН (без слова «руины»!) и строительные леса",
+    keywords: "руины разрушенная заброшенная строительные леса ремонт стройка недострой",
+    rule: "Руины и заброшенные здания, имеющие статус ОКН/исторической ценности (даже груда кирпичей), — БЕРЁМ, НО слова «руины / разрушенная / разбитая» в теге писать ЗАПРЕЩЕНО (только официальное название и локацию!). Если объект сильно перекрыт строительными лесами целиком — БИТОЕ (Качество); если леса закрывают лишь малую часть — берём. Недостроенные новые храмы без куполов и крестов — НЕ берём.",
+    good: ["Церковь Воскресения Христова в селе ... (даже если она в руинах)"],
+    bad: ["Руины церкви Воскресения Христова... (слово «руины» — ошибка!)", "Собор в строительных лесах от земли до креста -> Битое (Качество)"],
+    source: "Флудилка 29.10 #76923, 03.11 #80560, 03.12 #107027"
+  },
+  {
+    id: "arch-izba-wood", cat: "arch", verdict: "take",
+    title: "Русские избы, деревянное зодчество и наличники",
+    keywords: "изба сруб деревянный дом наличники зодчество ставни",
+    rule: "Если резьба есть не только на окнах, но и на стенах/карнизах/фронтоне (>10%) — обязательно пиши «Русское деревянное зодчество» (тег только «резные наличники» будет ошибкой!). Если резьба только на окне крупно — «Русский деревянный наличник со ставнями». Обычные современные деревянные дома и коттеджи — НЕ берём.",
+    good: ["Русский деревянный дом с резными наличниками", "Русский деревянный деревенский дом", "Русское деревянное зодчество"],
+    bad: ["Деревянный дом русского зодчества (неверная формулировка)", "Обычный деревянный дом (без привязки к русскому стилю)"],
+    source: "Флудилка 17.11 #93514, #93610 (Виталий)"
+  },
+  {
+    id: "arch-museums", cat: "arch", verdict: "nuance",
+    title: "Музеи: «Интерьер» vs «Экспозиция» vs отдельный экспонат",
+    keywords: "музей экспозиция интерьер выставка экспонат витрина школа библиотека",
+    rule: "1) «Экспозиция «Точное название» [музея]» — ТОЛЬКО если точно гуглится официальное название выставки и видны реальные экспонаты РКК (без названия выставки — ошибка НТ!). 2) Безопасный универсальный тег — «Интерьер [известного музея] в городе ...», если виден сам интерьер (не гардероб, не типовой школьный музей и не 1 предмет). 3) Для экспоната крупным планом тегаем САМ предмет РКК, а НЕ «Экспонат музея...»!",
+    good: ["Интерьер Государственного Русского музея в городе Санкт-Петербурге", "Экспозиция «Золотая кладовая» Государственного Эрмитажа"],
+    bad: ["Экспозиция Кандинского музея (без названия выставки!)", "Экспонат Краеведческого музея в городе ..."],
+    source: "Флудилка 02.10 #58374, 11.12 #114585 (Виталий)"
+  },
+  {
+    id: "arch-temples-complex", cat: "arch", verdict: "nuance",
+    title: "Храмы, монастыри, интерьеры храмов и купола",
+    keywords: "храм собор церковь монастырь пустынь интерьер православного храма купол крест луковичный",
+    rule: "Если снят конкретный храм или интерьер православного храма — ОБЯЗАТЕЛЬНО ищи его точное название и локацию через фотопоиск (Яндекс); общее «Интерьер православного храма» / «Православная часовня» допустимо ТОЛЬКО если после поиска точный храм не нашёлся (не пиши «неизвестная»!). В комплексах монастырей перечисляй только реально ВИДИМЫЕ здания (невидимые приписывать нельзя). Крупные купола БЕЗ храма берём только луковичные («Православный крест, луковичный купол»).",
+    good: ["Интерьер Успенского собора в городе Владимире, иконостас", "Церковь Смоленской иконы Божией Матери Одигитрии Свято-Троицкой Сергиевой лавры в городе Сергиевом Посаде"],
+    bad: ["Интерьер церковного убранства (неверно)", "Указывать «Интерьер...» когда фон в сильном боке за людьми"],
+    source: "Флудилка 04.11 #81383, 01.12 #103310, 14.12 #117912"
+  },
+  {
+    id: "arch-nature", cat: "arch", verdict: "take",
+    title: "Природные локации, горы, Байкал, Арарат и северное сияние",
+    keywords: "природа горы байкал заповедник никитский сад северное сияние арарат лес поле",
+    rule: "Берём: именованные горы НАШЕЙ территории (Арарат в Турции — НЕТ!), озеро Байкал (всегда с регионом — Иркутская обл. или Бурятия), известные реки, заповедники, известные сады («Никитский сад в Республике Крым» — вместо безымянной беседки в нём!), северное сияние (ТОЛЬКО если подтверждено, что в России!). Обычный безымянный лес, речку или водоём без уникальности/гор — НЕ берём.",
+    good: ["Озеро Байкал в Иркутской области", "Никитский сад в Республике Крым", "Северное сияние в Мурманской области"],
+    bad: ["Гора Арарат; просто кусок случайного леса; безымянная беседка в Никитском саду"],
+    source: "Флудилка 13.11 #89642, 14.11 #90376 + Можно_Нельзя"
+  },
+
+  // 7. РЕЛИГИЯ И ПРАВОСЛАВИЕ
+  {
+    id: "rel-confessions", cat: "religion", verdict: "take",
+    title: "Все исторические религии РФ (ислам, иудаизм, буддизм, шаманство)",
+    keywords: "религия ислам коран имам полумесяц мечеть иудаизм тора синагога менора ханукия звезда давида буддизм шаманство тенгрианство",
+    rule: "Берём храмы, одеяния священнослужителей, обряды и символы ВСЕХ исторических и официально зарегистрированных в РФ религий (при нахождении на нашей территории): ислам (Коран, подставка лаух, мечети, облачение имама, полумесяц), иудаизм (Тора, менора, ханукия, Звезда Давида, синагоги), буддизм (дацаны), сибирское шаманство (одеяния, тотемные столбы), тенгрианство.",
+    good: ["Московская хоральная синагога", "Мечеть Кул-Шариф", "Сибирское шаманское одеяние", "Коран"],
+    bad: ["Католический крест (INRI, ступни перекрещены 1 гвоздём) -> Битое (Нет КК)"],
+    source: "Флудилка закреп 08.12.2026 #112319 + Культурный код"
+  },
+  {
+    id: "rel-vestments", cat: "religion", verdict: "nuance",
+    title: "Священнослужители и богослужебные облачения (не путать!)",
+    keywords: "облачение священник иеромонах архиерей митрополит патриарх диакон фелонь саккос стихарь омофор орарь епитрахиль ряса клобук митра сестра милосердия",
+    rule: "1) Безымянного священника тегай ЧЕРЕЗ облачение («Одеяние православного диакона», не просто «православный диакон»!). 2) Различай: фелонь (без рукавов -> священник/иеромонах) vs саккос (широкие рукава + омофор + митра -> епископ/архиепископ/митрополит/Патриарх) vs стихарь + орарь (диакон). 3) Запрещена тавтология: не пиши одновременно детали риз (фелонь/саккос) и отдельный тег «[цвет] богослужебное облачение». 4) К слову «ряса» всегда добавляй «православная»; для сестёр милосердия — «Облачение православной сестры милосердия».",
+    good: ["Голубое богослужебное облачение православного иеромонаха, ряса, клобук, фелонь, епитрахиль", "Одеяние православного диакона", "Облачение православной сестры милосердия"],
+    bad: ["Православный диакон (без ФИО — ошибка НТ)", "Фелонь, епитрахиль, голубое богослужебное облачение (тавтология!)"],
+    source: "Флудилка 03–05.12 #107163, #107742, #110087 + orthodox-guide"
+  },
+  {
+    id: "rel-patriarchs-icons", cat: "religion", verdict: "nuance",
+    title: "Персоны духовенства, иконы, кресты и утварь",
+    keywords: "патриарх кирилл епископ митрополит икона кавычки оклад крест iнцi рака евангелие",
+    rule: "Никогда не называй любого архиерея в куколе/клобуке Патриархом Кириллом на глаз — только после 100% проверки в Яндексе! Для Патриархов мирское имя в скобки не пишем; для епископов/архимандритов епархию/сан пишем точно. Иконы: родительный падеж БЕЗ кавычек («икона святителя Николая Чудотворца», «икона Покрова Пресвятой Богородицы»); именительный падеж В КАВЫЧКАХ («икона Божией Матери «Знамение»»); согласованные без кавычек («Казанская икона Божией Матери»). Православный крест (8-конечный / IНЦI) берём; католический (INRI) и крестное знамение — нет.",
+    good: ["Патриарх Московский и всея Руси Кирилл", "Казанская икона Божией Матери", "Икона Божией Матери «Неупиваемая Чаша»", "Напрестольное Евангелие"],
+    bad: ["Икона Владимирская икона Божией Матери (тавтология!)", "Приписывать Патриарха Кирилла другому митрополиту"],
+    source: "Флудилка 07.12 #111448 + orthodox-guide"
+  },
+  {
+    id: "rel-rites-funeral", cat: "religion", verdict: "nuance", brokenReason: "Эстетика",
+    title: "Обряды (венчание, крещение), отпевание (04.12) и вертеп",
+    keywords: "обряд венчание крещение отпевание похороны гроб вертеп рождество карты фотообои",
+    rule: "Обязательно слово «православный» («Православное венчание», «Православный обряд крещения» — крещение без интимных подробностей). ПО ПРАВКЕ 04.12.2026: отпевание в храме с ЗАКРЫТЫМ гробом без видимого тела (трупа) — БЕРЁМ («Православный обряд отпевания»); если виден труп/тело — БИТОЕ (Эстетика). Рождественский вертеп, игральные карты и фотообои с православными сюжетами — НЕ берём.",
+    good: ["Православное венчание, венчальный венец", "Православный обряд отпевания (гроб закрыт, тела не видно)"],
+    bad: ["Венчание в церкви (без «православное» — ошибка!)", "Рождественский вертеп; открытый гроб с телом -> Битое"],
+    source: "Флудилка 04–05.12 #108057, #110371 + Можно_Нельзя"
+  },
+
+  // 8. ОДЕЖДА, ФОРМА, ПРОМЫСЛЫ
+  {
+    id: "clo-military", cat: "clothes", verdict: "nuance", brokenReason: "Нет КК",
+    title: "Военная, советская и ведомственная форма (род войск обязателен!)",
+    keywords: "военная форма род войск вдв вмф вкс ркка милиция полиция омон росгвардия мчс пожарные кадеты суворовцы нахимовцы пилотка",
+    rule: "Для военной формы РФ/СССР/РИ ОБЯЗАТЕЛЬНО указывать И принадлежность (РФ/СССР/РИ), И конкретный род войск (по погонам, шевронам, берету, эмблемам). Если род войск никак не определяется (знаков различия нет) — такую форму НЕ берём (либо в редких случаях разбираем на уникальные элементы со страной: «советская пилотка», «бескозырка ВМФ СССР», «камуфлированный бронежилет «Ратник»»). БЕРЁМ: ВС РФ/СССР/РИ, советскую милицию, НКВД, ГАИ, ДПС, ОМОН, Росгвардию, МЧС/пожарных, кадетов (с точным училищем!), стюардесс/ЖД РФ, пионеров, советскую школьную форму (современная под СССР -> «Учебная форма в стиле советской школьной формы»). НЕ БЕРЁМ: современную российскую полицию, мажореток, иностранную форму.",
+    good: ["Военная форма ВДВ РФ", "Военная форма ВМФ СССР", "Боевая одежда Государственной противопожарной службы МЧС России", "Учебная форма в стиле советской школьной формы"],
+    bad: ["Военная форма РФ (без рода войск!)", "Форма полиции РФ; современная форма кадетов без знаков различия"],
+    source: "Флудилка 20.10 #68449, 03.12 #107163 + 1.txt"
+  },
+  {
+    id: "clo-ethnic-stage", cat: "clothes", verdict: "nuance",
+    title: "Народные и сценические костюмы (этнос обязателен, без цыган)",
+    keywords: "народный костюм этнос стилизованный сценический сарафан кокошник платок павловопосадский черкеска цыгане",
+    rule: "Этнос/народность ОБЯЗАТЕЛЬНЫ (нельзя «сарафан», «народов Поволжья», «коренного народа Сибири», «Различные костюмы народов России»!). Различай канон («Традиционный русский народный костюм») и сцену («Стилизованный татарский народный костюм», не соединяй «традиционный сценический»!). Если виден редкий этнос, можно дать уникальные элементы: «черкеска, газыри, папаха». Спортивную форму берём ТОЛЬКО известных наших клубов и сборной России. Цыганские костюмы и слишком откровенную эстрадную мини-стилизацию — НЕ берём.",
+    good: ["Традиционный русский народный костюм", "Стилизованный башкирский народный костюм", "Павловопосадский платок", "Очелье"],
+    bad: ["Национальный костюм (без народа)", "Костюм народов Поволжья; цыганский танцевальный костюм"],
+    source: "Флудилка 09.10 #62314, 15.10 #65608, 03.12 #107163"
+  },
+  {
+    id: "clo-crafts", cat: "clothes", verdict: "take",
+    title: "Народные промыслы, росписи, кружево и тряпичные куклы",
+    keywords: "промысел хохлома гжель палех жостово дымковская каргопольская ложка кружево зырачыя кукла мотанка пеленашка",
+    rule: "Указывай конкретный промысел/стиль (не просто «деревянная расписная ложка» и не «авторская керамика в этно-стиле»). Деревянную ложку с росписью пишем в ОДНОМ теге («Деревянная ложка с хохломской росписью»). Процесс плетения: «Традиционное плетение «Зырачыя»». Традиционные народные тряпичные куклы (Пеленашка, Неразлучники, мотанки) и ажурные салфетки/вологодское кружево — берём. НЕ берём: нерасписанные заготовки, простые ложки, пэчворк, плоскую фанерную доску в виде матрёшки.",
+    good: ["Деревянная ложка с хохломской росписью", "Традиционная каргопольская игрушка", "Традиционное плетение «Зырачыя»", "Вологодское кружево"],
+    bad: ["Деревянная расписная ложка; пэчворк; плоская фанерная матрёшка"],
+    source: "Флудилка 24.10 #73252, 30.10 #77771 + Можно_Нельзя"
+  },
+
+  // 9. ТРАНСПОРТ И ТЕХНИКА
+  {
+    id: "trn-syntax-no-country", cat: "transport", verdict: "nuance",
+    title: "Транспорт: без «советский/российский», без бортового номера, проект судна",
+    keywords: "тепловоз электровоз поезд самолет судно теплоход сухогруз автомобиль модель номер проект ржд ливрея",
+    rule: "1) К транспорту с моделью/именем НИКОГДА не дописывай «советский» или «российский» (только тип + модель/название)! 2) Отбрасывай порядковый/бортовой номер в конце индекса (2ТЭ10МК-3553 -> Тепловоз 2ТЭ10МК; ЭП2К-168 -> Электровоз ЭП2К). 3) Для судов, если проект определяется, указывай его обязательно («Сухогруз «Иван Петров» проекта 117»). 4) Конкретный тип заменяет слово «автомобиль» (Седельный тягач КАМАЗ-54901). Для поезда оцениваем весь состав.",
+    good: ["Тепловоз 2ТЭ10МК, фирменное оформление компании «РЖД»", "Сухогруз «Иван Петров» проекта 117", "Автомобиль ГАЗ М-20 «Победа»"],
+    bad: ["Советский магистральный тепловоз 2ТЭ10МК-3553", "Электровоз ВЛ80С постоянного тока (род тока — ошибка СИ!)"],
+    source: "Флудилка 03–07.11 #81153, #82067, #84301 + правило пользователя"
+  },
+  {
+    id: "trn-foreign-lendlease", cat: "transport", verdict: "nuance",
+    title: "Зарубежный спецзаказ СССР (ЧС, Tatra, Зингер) и ленд-лиз vs иномарки",
+    keywords: "иномарка boeing airbus чс чмэ3 tatra ikarus алегро зингер ундервуд ленд-лиз трофей chevrolet et42",
+    rule: "БЕРЁМ (без указания чужой страны и слов «ленд-лизовский / по заказу»!): 1) технику РФ/СССР/СНГ (вкл. экспортную наших заводов вроде электровоза ET42); 2) иностранную технику, созданную СПЕЦИАЛЬНО для СССР/постСССР (ЧС, ЧМЭ3, Tatra T3SU, «Аллегро», советские Ikarus, немецкие круизные теплоходы для СССР, швейная машинка «Зингер», пишущая машинка «Ундервуд»); 3) военный ленд-лиз на вооружении СССР/РФ (Грузовик Chevrolet C15A, L-39). НЕ БЕРЁМ: общемировые иномарки (Boeing, Airbus, Toyota, Scania — там тегаем ТОЛЬКО ливрею/служебное оформление РФ!), трофейную технику, гужевые повозки (кроме тройки лошадей).",
+    good: ["Электровоз ЧС2", "Трамвай Tatra T3SU", "Грузовик Chevrolet C15A", "Швейная машинка «Зингер»"],
+    bad: ["Чехословацкий электровоз ЧС2; ленд-лизовский грузовик; немецкий танк «Тигр» (трофей) -> Битое"],
+    source: "Флудилка 06–20.11 #82582, #85282, #95996"
+  },
+  {
+    id: "trn-livery-service", cat: "transport", verdict: "take",
+    title: "Ливреи компаний (РЖД, Аэрофлот) и служебное оформление спецслужб",
+    keywords: "ливрея оформление аэрофлот s7 ржд полиция пожарная мчс скорая помощь",
+    rule: "Всегда отдельным тегом! Для компаний — «Фирменное оформление компании «...»» / «Ливрея российской авиакомпании «...»» (до распада СССР — «Ливрея советского «Аэрофлота»» без слова «фирменная»). На Boeing/Airbus самолёт НЕ пишем — только ливрею! Для экстренных служб пиши именно «Служебное оформление» + СТРАНУ (работает даже на иномарках полиции и скорой, хотя полицейскую форму не берём!). Локальные компании и «Московский транспорт» не берём.",
+    good: ["Ливрея российской авиакомпании «S7 Airlines»", "Ливрея советского «Аэрофлота»", "Служебное оформление машины российской полицейской службы"],
+    bad: ["Самолёт Boeing 737 авиакомпании S7; Фирменное оформление полиции (надо: Служебное оформление российской...)"],
+    source: "Флудилка 05.11 #82117, 14.11 #90879, 17.11 #92461"
+  },
+  {
+    id: "trn-chassis-models-state", cat: "transport", verdict: "nuance",
+    title: "Спецтехника «на базе», модели/макеты, салоны и степень сохранности авто",
+    keywords: "на базе на шасси катюша кран автолавка модель макет салон кабина битая машина колеса",
+    rule: "«На базе»: если обе части имеют самостоятельные модели -> 2 тега («Машина реактивной артиллерии БМ-13 «Катюша», грузовик ЗИС-6»); если у надстройки своей модели нет -> 1 тег («Автолавка на базе автомобиля ПАЗ-6592»). Модели/макеты: обязательно слово «модель» / «макет» (повторяй перед каждой моделью в списке!). Чистый определимый салон/кабина («Салон автобуса ПАЗ-32053/54», пульт управления) — берём. Битое: видно <1/3 машины (кроме передка/руля с шильдиком), сняты 3–4 колеса, сгнила, сильное ДТП, сильный кастом, граффити на полпоезда. Без бампера/фары/1–2 колёс — берём.",
+    good: ["Автомобильный кран КС-4579 «Галичанин», автомобиль КрАЗ-65101", "Модель самолёта Ил-18", "Салон автобуса ПАЗ-32053"],
+    bad: ["Модели советских самолётов Ил-76, Ил-86 (слово модель надо перед каждым!)"],
+    source: "Флудилка 14.11 #90971, #91040, 17.11 #92642"
+  },
+
+  // 10. ЕДА, БЫТ, ПРАЗДНИКИ, ИГРЫ
+  {
+    id: "fd-dishes", cat: "food", verdict: "nuance",
+    title: "Еда и напитки (СССР/СНГ, без «блюда кухни», мандарины vs апельсины)",
+    keywords: "еда блюдо борщ шашлык сало мандарины апельсины гречка хлеб консервация соленья компот стакан",
+    rule: "Берём готовые блюда народов РФ и бывшего СССР (проверяй запросом «чья кухня»; болгарские/венгерские/польские — нет!). В теге пишем ТОЛЬКО название блюда без «традиционное блюдо ... кухни». Сало, мандарины, гречка (крупой и кашей), ватрушки, блины (не панкейки!), оладьи, традиционный лаваш, осетинский пирог, торты Наполеон/Прага/Сказка, крупная нарезка наших овощей (без слова «ломтики») — БЕРЁМ. БЬЁМ: сырые заготовки, хлеб/булки/молочку/колбасы и сок/алкоголь в стаканах (если нет этикетки известного бренда), обычные супы/каши/салаты, апельсины, грейпфруты. Консервацию — только при 100% уверенности и конкретно; компот — только в банке/кастрюле с ягодами.",
+    good: ["Борщ", "Селёдка под шубой", "Шашлык", "Маринованные огурцы", "Бутылка игристого вина «Советское шампанское»"],
+    bad: ["Традиционное блюдо русской кухни борщ (ошибка СИ!); соленья (обобщение); хлеб, апельсин, стакан с соком, сырой шашлык"],
+    source: "Флудилка закреп 09.11 #85639, 30.10 #77082, 03.12 #107178"
+  },
+  {
+    id: "fd-dishes-home", cat: "food", verdict: "take",
+    title: "Посуда (завод/промысел), мебель и советские/крестьянские вещи",
+    keywords: "посуда тарелка завод дулево лфз половик утюг лампа салфетка кружево зыбка рушник гитара стол-книжка стул",
+    rule: "Посуду привязываем через завод (Дулёвского фарфорового завода, ЛФЗ), промысел (с гжельской росписью) или уникальное русское название (чугунок, крынка, самовар, советский гранёный стакан) — НЕ пиши «Российская тарелка»! Также БЕРЁМ даже без производителя широко распространённые вещи: домотканый половик, угольный утюг, керосиновая лампа, ажурная салфетка (или вологодское кружево), зыбка, рушник, чешский хрусталь, советский стол-книжка, венский стул, 7-струнная гитара (6-струнную — нет), советскую технику с моделью (патефон, Зенит, ВЭФ, Panasonic видеомагнитофон).",
+    good: ["Фарфоровый графин «Красный петух» Дулёвского фарфорового завода", "Советская керосиновая лампа «Летучая мышь»", "Домотканый половик", "Венский стул"],
+    bad: ["Российская тарелка (нет привязки к КК)", "Обычный современный комод; 6-струнная гитара; тарелка вверх дном"],
+    source: "Флудилка 30.10 #77866, 17–19.11 #92964, #93822"
+  },
+  {
+    id: "fd-trees-holidays-games", cat: "food", verdict: "nuance",
+    title: "Новогодние ёлки (БЬЁМ!), праздники (нужны люди!) и игры",
+    keywords: "елка новогодняя искусственная праздник новый год масленица пасха яйца 8 марта день победы бессмертный полк игры шахматы шашки",
+    rule: "НОВОГОДНИЕ ЁЛКИ: бьём ВСЕ (живые и современные искусственные), кроме доказанной СОВЕТСКОЙ искусственной ёлки (напр. в коробке). ПРАЗДНИКИ: тег самого праздника ставим ТОЛЬКО при наличии процесса празднования (люди + 2–3 атрибута) и БЕЗ города! Без людей (кулич + яйца на столе) — тегаем только предметы; просто крашеные яйца без кулича/ХВ/росписи — Битое; детский утренник с Дедом Морозом — НЕ Новый год (тегаем костюмы). «День Победы» (не 9 мая), «Бессмертный полк» — берём; обычные митинги — нет. ИГРЫ: наши народные + русское лото, русский бильярд, ШАХМАТЫ и ШАШКИ.",
+    good: ["Масленица, чучело Масленицы, русские народные костюмы", "Пасхальный кулич, пасхальные яйца", "Шахматы", "Советская искусственная ёлка"],
+    bad: ["Живая наряженная новогодняя ёлка -> Битое", "Новый год в городе Москве (празднику город не пишем!)"],
+    source: "Флудилка 11.10 #63316, 30.10 #77290, 14.11 #90375"
+  },
+
+  // 11. ФЛОРА И ФАУНА
+  {
+    id: "flr-trees-plants", cat: "flora", verdict: "nuance",
+    title: "Растения, деревья (строгий список), папоротники, ромашка/нивяник",
+    keywords: "растение цветок дерево береза верба кедр ель сосна дуб клен осина липа каштан папоротник ромашка нивяник сушняк колосья",
+    rule: "ДЕРЕВЬЯ БЕРЁМ ТОЛЬКО: берёза (и зимой!), верба (ива козья / с почками), плодово-ягодные, рябина, калина, черёмуха, бузина, ЛИПА, МИМОЗА (акация серебристая), КАШТАН, ОРЕХОВЫЕ и из хвойных — ТОЛЬКО КЕДР (сосна кедровая / кедр сибирский). Ель, сосна, лиственница, шишки ели, дуб/жёлуди, клён, осина, ольха — БИТОЕ! БЕРЁМ ВСЕ кустарники (и хвойные — можжевельник!), травянистые, цветы (и горшечные наших видов, и букеты), мхи, лишайники, грибы, ядовитые/запрещённые растения и сухие колосья злаков. Папоротнику ОБЯЗАТЕЛЕН точный вид! «Ромашку» сверяй с нивяником обыкновенным. Сушняк/сухоцветы/гербарии/дрова — БИТОЕ.",
+    good: ["Растение нивяник обыкновенный", "Папоротник орляк обыкновенный", "Цветок астра", "Куст розы", "Белый гриб", "Корнеплод моркови"],
+    bad: ["Папоротник (без вида!); Роза (без родового слова); Гриб белый гриб; дубовые листья с желудями"],
+    source: "Флудилка 10–15.11 #86448–86561, #91631 + Можно_Нельзя"
+  },
+  {
+    id: "flr-fauna-insects", cat: "flora", verdict: "nuance",
+    title: "Животные, птицы, гусеницы (БЕРЁМ) vs кладки/коконы/чучела (БЬЁМ)",
+    keywords: "животное птица кошка собака порода бабочка жук паук улитка гусеница личинка кладка яиц гнездо кокон куколка чучело рыба черепаха кролик",
+    rule: "1) Ареал РФ/СССР обязателен (зарубежные бабочки, каролинская утка, голубая сойка, дикий кролик — Битое!). Породы обязательны для кошек и собак (только наши: русская псовая борзая, донской сфинкс и т.д.). Красноухую черепаху и пойманную рыбу БЕЗ крови/кишок — берём; аквариумных рыбок и попугайчиков — нет. 2) Синтаксис: слово «животное» НЕ пишем; «птица» — только для неочевидных («Птица фифи»); «насекомое» — только если класс не ясен из названия («Насекомое наездница», но «Жук-олень», «Комар-долгоножка»!). Паук и улитка — НЕ насекомые! 3) ГУСЕНИЦЫ И ЛИЧИНКИ с видом — БЕРЁМ; КЛАДКИ ЯИЦ, ГНЁЗДА, КОКОНЫ, КУКОЛКИ, ЧУЧЕЛА И ЗАСУШЕННЫЕ НАСЕКОМЫЕ — БИТОЕ (Нет КК).",
+    good: ["Бурый медведь", "Красноухая черепаха", "Птица фифи", "Гусеница бабочки махаон", "Жук-олень"],
+    bad: ["Животное корова; Насекомое бабочка махаон; Осиное гнездо / кокон / куколка / чучело белки -> Битое (Нет КК)"],
+    source: "Флудилка 14.11 #91240, 11.12 #114552–114656 + Можно_Нельзя"
+  }
+];
+
+// Расширяем базу детальными карточками из всех 6 документов для быстрого точечного поиска
+const EXTRA_CARDS = [
+  { id: "ex-arch-monastery-building", cat: "arch", verdict: "take", title: "Отдельное здание внутри монастыря (04.12.2026)", keywords: "монастырь собор церковь трапезная лавра", rule: "Если в кадре конкретный собор/церковь/ворота монастыря — указывай само это здание в составе монастыря (а не только общее название всего монастыря).", good: ["Собор Успения Пресвятой Богородицы Троице-Сергиевой лавры в городе Сергиевом Посаде"], bad: ["Троице-Сергиева лавра в городе Сергиевом Посаде (когда снят только один Успенский собор крупным планом)"], source: "ОС 04.12.2026" },
+  { id: "ex-arch-salon", cat: "transport", verdict: "take", title: "Чистый определимый салон нашего транспорта / купе поезда", keywords: "салон автобус паз трамвай кабина пульт плацкарт купе", rule: "Чистый определимый салон или кабина нашего транспорта (автобуса, трамвая, кабины машиниста), а также плацкартный/купейный вагон, если модель транспорта/поезда точно определяется, — БЕРЁМ.", good: ["Салон автобуса ПАЗ-32053", "Пассажирский салон трамвая Tatra T3SU", "Кабина машиниста поезда метро 81-775"], bad: ["Разбитый/грязный салон неопределимой модели автобуса -> Битое"], source: "ОС 04.12 + Флудилка 30.11 #101393" },
+  { id: "ex-med-retro-card", cat: "media", verdict: "take", title: "Кадр советской телепередачи / заставки / скан фотооткрытки с «родным» текстом", keywords: "заставка ералаш телепередача фотооткрытка родной текст старая орфография", rule: "Официальные заставки телепередач и мультфильмов (без посторонних логотипов ТВ-каналов), а также дореволюционные фотооткрытки с оригинальным отпечатанным текстом на самом бланке — БЕРЁМ. Орфографию на открытке Российской империи можно писать как современную, так и старорусскую.", good: ["Кадр из советской телепередачи «В гостях у сказки»", "Открытка Российской империи «С праздником Светлой Пасхи!»"], bad: ["Кадр передачи с наложенным сверху логотипом канала «НТВ» -> Битое (Наложение)"], source: "Флудилка 21.11 #96837, 24.11 #98111 + 1.txt" },
+  { id: "ex-art-naive-icon", cat: "art", verdict: "nuance", title: "Наивная живопись vs детский рисунок; «Ленин крестиком»", keywords: "детский рисунок вышивка крестиком наивная живопись авангард карикатура", rule: "Картины известных наивных/авангардных художников и профессиональные карикатуры — БЕРЁМ. Детские рисунки, любительские почеркушки и самодельная вышивка «Ленин крестиком» — БИТОЕ.", good: ["Картина художника Нико Пиросмани «...»"], bad: ["Детский рисунок красками с церковью; вышивка крестиком портрета -> Битое"], source: "Флудилка 08.09 #26072, 11.10 #63266" },
+  { id: "ex-fd-berries-cake", cat: "food", verdict: "nuance", title: "Нарезка овощей, ягоды на торте vs ингредиенты внутри блюда", keywords: "нарезка овощи торт ягоды салат ингредиенты чеснок помидор огурец", rule: "Крупно нарезанные наши овощи/фрукты (половинки/четвертинки на доске или тарелке) и целые ягоды сверху торта — БЕРЁМ (без слов «ломтики/кусочки»). Мелко нашинкованные/тёртые овощи и ингредиенты внутри готового салата/супа — НЕ берём.", good: ["Помидоры, огурцы (крупно разрезаны на тарелке)", "Малина (целые ягоды сверху на торте)"], bad: ["Свёкла, морковь (вычленять из селёдки под шубой); тёртая морковь; чеснок в зубчиках с припиской «зубчики»"], source: "Флудилка 09.11 #85560–85639 (МК и Виталий)" },
+  { id: "ex-fd-tableware-samovar", cat: "food", verdict: "take", title: "Самовары, бульотки, котелки, подстаканник РЖД, авоська, неваляшка", keywords: "самовар бульотка котелок подстаканник авоська неваляшка граненый стакан баян гармонь балалайка",
+    rule: "Вещи-символы нашей культуры БЕРЁМ даже без фабрики: самовар, граненый стакан, подстаканник РЖД, крынка, чугунок, авоська, советская неваляшка, балалайка, гармонь и баян (не путай их: у гармони 1–2 ряда кнопок с басами, у баяна 3–5 рядов хроматики!). Дорожные приборы без уникального названия привязывай к эпохе («Дорожная шкатулка для чая и сахара времён Российской империи»).", good: ["Самовар", "Гранёный стакан", "Гармонь", "Дорожный самовар-бульотка времён Российской империи"], bad: ["Просто «Шкатулка» (без эпохи/промысла/привязки к РКК)"], source: "Флудилка 19.11 #94967 + 1.txt" },
+  { id: "ex-clo-military-patterns", cat: "clothes", verdict: "take", title: "Готовые проверенные формулировки военной и кадетской формы", keywords: "образец 1943 цифра флора пограничники суворовцы юнармия фсо президентский полк", rule: "Готовые шаблоны из закрепа чата: указывай конкретный род войск/ведомство, эпоху/образцы (если точны на 200%) или расцветку камуфляжа.", good: ["Советская военная форма образца 1943 года", "Парадная форма Военно-морского флота СССР", "Форма учащихся Суворовского училища", "Форма кадетов Юнармии России", "Российская полевая форма расцветки ЕМР «Цифра»"], bad: ["Форма кадетских классов (если неизвестно, какое училище/ведомство, и знаков нет)"], source: "Флудилка закреп 04.10 #60167 (Ekaterina)" },
+  { id: "ex-flr-spores-fungi", cat: "flora", verdict: "take", title: "Грибы, мхи, лишайники, хвощи и папоротники (точная грамматика)", keywords: "гриб белый гриб боровик мох лишайник ягель хвощ папоротник орляк щитовник страусник кочедыжник", rule: "Мхи, лишайники, хвощи, папоротники и грибы нашего ареала БЕРЁМ всегда (даже ядовитые). Не дублируй слово «гриб» в «Белый гриб»! К папоротникам обязательно указывай конкретный вид; лист папоротника крупным планом тегай как «Растение ...», не «Лист...».", good: ["Белый гриб", "Гриб боровик", "Лишайник ягель", "Растения хвощи", "Папоротник щитовник мужской"], bad: ["Гриб белый гриб (тавтология!)", "Лист папоротника орляка", "Растение папоротник (без вида!)"], source: "Флудилка 09.12 #113107 + Можно_Нельзя" },
+  { id: "ex-syn-multi-buildings", cat: "syntax", verdict: "nuance", title: "Несколько одинаковых или разных зданий из одного города", keywords: "несколько зданий локация в городе повтор", rule: "Если на фото несколько неуникальных зданий, памятников или храмов из одного населённого пункта — локацию («в городе ...») нужно повторить в КАЖДОМ теге недвижимости отдельно (требование заказчика от 10.12.2026).", good: ["Храм Спаса на Крови в городе Санкт-Петербурге, Михайловский замок в городе Санкт-Петербурге"], bad: ["Храм Спаса на Крови, Михайловский замок в городе Санкт-Петербурге (пропущен город у 1-го тега!)"], source: "Флудилка 10.12 #114180 + 1.txt" },
+  { id: "ex-ppl-historical-events", cat: "people", verdict: "take", title: "Исторические архивные фото и реконструкции", keywords: "реконструкция ввс вов революция архивное фото 1945 победа митинг", rule: "Архивные снимки значимых исторических событий (ВОВ без трупов, Октябрьская революция) БЕРЁМ. Исторические реконструкции берём, только если это широко известное событие с названием (Бородинское сражение) — иначе тегаем только форму и оружие. Реконструкторов в рыцарских доспехах и обычные безымянные митинги — НЕ берём.", good: ["Советская военная форма, винтовка Мосина (для безымянной реконструкции ВОВ)", "Реконструкция Бородинского сражения"], bad: ["Рыцарский турнир в доспехах; митинг без атрибутики праздника -> Битое"], source: "Флудилка 21.10 #69756, 22.10 #70240" },
+  { id: "ex-sel-old-vs-new-title", cat: "syntax", verdict: "nuance", title: "Исторические vs современные названия городов и нескольких имён", keywords: "ленинград сталинград тильзит два названия официальное переименование", rule: "Для исторических зданий и фото допустимо либо название на момент съёмки (Ленинград), либо современное — главное, чтобы не нарушалась эпоха самого объекта («Родина-мать в Сталинграде» — ошибка НФ!). Если у здания/храма несколько официальных названий, выбери ОДНО (не пиши второе в скобках или через тире).", good: ["Здание в городе Ленинграде (для советского архивного фото)", "Здание королевской школы Фридрихшуле в городе Гусеве Калининградской области"], bad: ["Монумент «Родина-мать зовёт!» в городе Сталинграде (достроен уже в Волгограде!)"], source: "Флудилка 27.11 #100005, 22.11 #97556" },
+  { id: "ex-trn-weapons-robots", cat: "transport", verdict: "take", title: "Оружие, роботы, советская бытовая техника, часы, игрушки", keywords: "оружие автомат пистолет винтовка свт-40 пм акм часы телевизор радиола зенит вэф панасоник", rule: "Оружие, принятое у нас на вооружение (СВТ-40, АКМ, ПМ, винтовка Мосина, шашка), сложную бытовую технику СССР (Зенит, ВЭФ-202, проигрыватель Вега, видеомагнитофон Panasonic), отечественных роботов/буровые платформы — БЕРЁМ, если подтверждена точная модель (недостаточно одного «Винтовка Токарева», нужна конкретная модель «Винтовка СВТ-40»!).", good: ["Винтовка СВТ-40", "Радиоприёмник ВЭФ-202", "Фотоаппарат «Зенит-Е»"], bad: ["Самозарядная винтовка Токарева (модель не названа!); советский телевизор (без модели!)"], source: "Можно_Нельзя + Флудилка" },
+  { id: "ex-clo-soviet-era-dress", cat: "clothes", verdict: "take", title: "Советские бытовые символы одежды: ватники, ушанки, продавщицы, выпускники", keywords: "телогрейка фуфайка ушанка валенки буфетчица продавщица выпускник лента пионерский галстук", rule: "Берём характерную советскую/народную одежду: фуфайка/телогрейка, валенки, шапка-ушанка (не современная дизайнерская), форма советской продавщицы/буфетчицы с фартуком и пилоткой, ленты выпускников на линейке (и сам Выпускной / 1 сентября при атмосфере), пионерскую форму и галстук (пиши галстук, только если он реально виден!).", good: ["Шапка-ушанка", "Униформа советской буфетчицы", "Пионерская форма, пионерский галстук"], bad: ["Шапка шапка-ушанка (тавтология!)", "Обычные высокие кожаные сапоги без костюма"], source: "Культурный код + Можно_Нельзя + Флудилка" },
+  { id: "ex-rel-old-believers", cat: "religion", verdict: "take", title: "Старообрядчество (подручник, лестовка, повойник, платок в роспуск)", keywords: "старообрядцы подручник лестовка поморский крест сарафан повойник платок в роспуск моленная одежда", rule: "При верификации старообрядческой общины/богослужения используй точную терминологию: моленная одежда старообрядца-мирянина, подручник, лестовка (если достаточно крупная), поморский крест, меднолитая пластика (складень), косоклинный сарафан, повойник, платок в роспуск.", good: ["Моленная одежда старообрядца-мирянина", "Поморский крест", "Лестовка", "Подручник"], bad: ["Обычное «платок» вместо «платок в роспуск», если это старообрядческий канон"], source: "orthodox-guide + Флудилка #117717" },
+  { id: "ex-flr-dogs-cats-horses", cat: "flora", verdict: "nuance", title: "Кошки, собаки (только наши породы!), лошади, рыбы, пауки", keywords: "кошка собака борзая сфинкс овчарка хаски маламут лошадь конь породы рыба паук улитка", rule: "Для безымянных КОШЕК и СОБАК берём ТОЛЬКО породы, выведенные в России/СССР (русская псовая борзая, восточноевропейская овчарка, кавказская овчарка, московская сторожевая, донской сфинкс, карельский бобтейл, русская голубая и др.). Хаски/маламут/немецкая овчарка/дворняги — Битое (если не знаменитое животное вроде Белки и Стрелки). Для остальных с/х животных (корова, лошадь, домашний кролик, коза) допустим вид без породы и без слова «животное».", good: ["Русская псовая борзая", "Лошадь", "Собаки Белка и Стрелка"], bad: ["Беспородная дворовая собака; сибирский хаски (США); живой кот без породы -> Битое (Нет КК)"], source: "Культурный код + 1.txt + Флудилка" }
+];
+
+const ALL_CARDS = [...CARDS, ...EXTRA_CARDS];
+
+const COMMON_LOWER_FIRST = new Set([
+  "здание","интерьер","экстерьер","храм","собор","церковь","часовня","монастырь","иконостас","икона","фреска","фрески",
+  "мозаика","крест","купол","луковичный","колокол","колокольня","рака","аналой","престол","паникадило","кадило",
+  "фелонь","саккос","омофор","митра","клобук","ряса","епитрахиль","стихарь","орарь","камилавка","скуфья","облачение","одеяние",
+  "богослужебное","повседневное","моленная","православный","православная","православное","православные",
+  "советский","советская","советское","советские","российский","российская","российское","российские","русский","русская","русское","русские",
+  "народный","традиционный","традиционная","традиционное","стилизованный","сценический","сценические",
+  "военная","полевая","парадная","учебная","форма","костюм","костюмы","сарафан","кокошник","косоворотка","ушанка","шапка-ушанка","лапти","валенки","пилотка","бескозырка","шинель","гимнастёрка","гимнастерка",
+  "картина","репродукция","этюд","гравюра","рисунок","иллюстрация","мурал","памятник","скульптура","садовая","бюст","мемориал","диорама","макет",
+  "открытка","почтовая","плакат","книга","подарочный","журнал","газета","марка","марки","монета","банкнота","купюра","медаль","орден","значок",
+  "фотография","снимок","кадр","фильм","сериал","мультфильм","мультсериал","диафильм","спектакль","балет","опера",
+  "тепловоз","электровоз","поезд","локомотив","электропоезд","вагон","трамвай","троллейбус","автобус","автомобиль","грузовик","самосвал","седельный","тягач","автолавка","кран",
+  "самолёт","самолет","вертолёт","вертолет","истребитель","судно","теплоход","пароход","сухогруз","буксир","крейсер","корабль","модель","ливрея","фирменное","служебное","салон","кабина",
+  "самовар","подстаканник","гранёный","граненый","крынка","чугунок","половик","домотканый","утюг","керосиновая","салфетка","ажурная","зыбка","рушник","тарелка","чашка","сервиз","графин","ложка","кувшин","гармонь","баян","балалайка","гитара",
+  "борщ","шашлык","сало","мандарины","гречка","пельмени","оливье","холодец","блины","оладьи","пирожки","ватрушка","кулич","пасхальный","пасхальные","маринованные",
+  "растение","растения","цветок","цветы","цветки","соцветие","соцветия","ветвь","ветка","куст","кустарник","дерево","гриб","папоротник","лишайник","мох","берёза","береза","берёзы","березы","рябина","калина","липа","верба","кедр","одуванчик","нивяник",
+  "бабочка","жук","птица","гусеница","комар-долгоножка","паук","улитка","медведь","лошадь","конь","корова","черепаха","красноухая",
+  "река","озеро","гора","улица","площадь","набережная","наличник","наличники","изба","сруб","зодчество","дом","хрущёвка","хрущевка","панельный",
+  "писатель","поэт","художник","художница","актёр","актер","актриса","певец","певица","режиссёр","режиссер","фотограф","политик","блогер","архимандрит","епископ","митрополит","протоиерей","священник","иеромонах","персонаж"
+]);
+
+function normSearch(s) {
+  return String(s || "").toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
+}
+
+function splitTagsSmart(line) {
+  const tags = [];
+  let cur = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === "«" || ch === "»" || ch === '"') {
+      if (ch === "«") inQuotes = true;
+      else if (ch === "»") inQuotes = false;
+      else inQuotes = !inQuotes;
+    }
+    if (ch === "," && !inQuotes) {
+      tags.push(cur);
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.length || line.endsWith(",")) tags.push(cur);
+  return tags;
+}
+
+function checkTags(raw) {
+  const issues = [];
+  const text = String(raw || "");
+  if (!text.trim()) return { empty: true, issues: [], tags: [] };
+
+  if (/^\s|\s$/.test(text)) {
+    issues.push({ code: "НТ", level: "err", msg: "Лишний пробел в начале или конце всей строки", fix: "Удали пробелы по краям строки." });
+  }
+  if (/ {2,}/.test(text)) {
+    issues.push({ code: "НТ", level: "err", msg: "Двойной пробел в строке", fix: "Замени двойные пробелы на одинарные." });
+  }
+  if (/[.;]\s*$/.test(text.trim()) || /;/.test(text)) {
+    issues.push({ code: "НТ", level: "err", msg: "Точка в конце или точка с запятой «;» вместо запятой", fix: "Разделяй теги строго запятой, без «;» и без точки в конце." });
+  }
+  if (/,[А-ЯЁA-Zа-яёa-z0-9«"]/.test(text)) {
+    issues.push({ code: "НТ", level: "warn", msg: "Пропущен пробел после запятой", fix: "После запятой между тегами ставь один пробел." });
+  }
+
+  const trimmed = text.trim();
+  const firstChar = trimmed[0];
+  if (firstChar && /^[а-яёa-z]/.test(firstChar)) {
+    issues.push({ code: "НТ", level: "err", msg: "Первый тег начинается со строчной буквы", fix: "Самое первое слово всей строки пиши строго с ЗАГЛАВНОЙ буквы." });
+  }
+
+  const rawTags = splitTagsSmart(trimmed.replace(/[.;]+$/, ""));
+  const tags = rawTags.map(t => t.trim()).filter(Boolean);
+
+  tags.forEach((tag, idx) => {
+    if (idx > 0) {
+      const firstWord = tag.split(/[\s,«"]/)[0];
+      if (firstWord && /^[А-ЯЁ][а-яё-]+$/.test(firstWord) && !/^Патриарх$/.test(firstWord) && COMMON_LOWER_FIRST.has(firstWord.toLowerCase())) {
+        issues.push({
+          code: "НТ", level: "err",
+          msg: `Тег #${idx + 1} («${firstWord}...») начинается с нарицательного слова с ЗАГЛАВНОЙ буквы`,
+          fix: `Начиная со 2-го тега нарицательные слова пишем со строчной: «${firstWord.toLowerCase()}...».`
+        });
+      }
+    }
+
+    if (/[()]/.test(tag)) {
+      issues.push({ code: "СИ/НТ", level: "err", msg: `Скобки (...) в теге: «${tag}»`, fix: "Убери скобки — оставь одно чистое официальное название без пояснений и синонимов." });
+    }
+    if (/\s+(?:или|\/)\s+/i.test(tag)) {
+      issues.push({ code: "НТ", level: "err", msg: `Альтернативное написание («/» или «или») в теге: «${tag}»`, fix: "Выбери один подтверждённый вариант." });
+    }
+    if (/(?:^|\s)(?:г|с|д|пос|пгт|обл|р-н)\.\s*[А-ЯЁ]/i.test(tag)) {
+      issues.push({ code: "НТ", level: "err", msg: `Сокращение типа населённого пункта/региона в «${tag}»`, fix: "Пиши полностью: «в городе ...», «в селе ...», «в деревне ...», «в посёлке ...», «области»." });
+    }
+    if (/(?:^|\s)[А-ЯЁ]\.\s*[А-ЯЁ]\./.test(tag) && !/имени\s+[А-ЯЁ]\.\s*[А-ЯЁ]\./i.test(tag) && !/дом\s+[А-ЯЁ]\.\s*[А-ЯЁ]\./i.test(tag)) {
+      issues.push({ code: "НТ", level: "warn", msg: `Найдены инициалы в «${tag}»`, fix: "Для людей и авторов обязательны полные Имя (Отчество) Фамилия без инициалов (исключение — официальное название здания/театра)." });
+    }
+    if (/дореволюционн/i.test(tag)) {
+      issues.push({ code: "НТ", level: "err", msg: `Запрещённое слово «дореволюционная» в «${tag}»`, fix: "Замени на «открытка Российской империи» (или «Открытка Российской империи»)." });
+    }
+    if (/(?:советск|российск)\S*\s+(?:тепловоз|электровоз|поезд|судно|теплоход|самол[её]т|вертол[её]т|автомобил|локомотив|буксир|сухогруз|крейсер|корабл)/i.test(tag)) {
+      issues.push({ code: "НТ/КК", level: "err", msg: `Страна перед транспортом в «${tag}»`, fix: "К транспорту с моделью не дописывай «советский» / «российский» — пиши только тип и модель/название." });
+    }
+    if (/(?:тепловоз|электровоз|поезд|электропоезд|локомотив|трамвай|вагон)\s+[А-ЯЁA-Z0-9-]{2,}-\d{2,4}$/i.test(tag) && !/71-\d+|81-\d+/i.test(tag)) {
+      issues.push({ code: "СИ", level: "warn", msg: `Похоже на бортовой номер экземпляра в конце индекса: «${tag}»`, fix: "Проверь, не порядковый ли это номер единицы (напр. 2ТЭ10МК-3553 -> Тепловоз 2ТЭ10МК, ЭП2К-168 -> ЭП2К)." });
+    }
+    if (/традиционн\S*\s+блюд\S*\s+.*кухн/i.test(tag)) {
+      issues.push({ code: "СИ", level: "err", msg: `Лишняя СИ «традиционное блюдо ... кухни» в «${tag}»`, fix: "Оставь только название самого блюда (напр. «Борщ», «Шашлык»)." });
+    }
+    if (/(?:^|\s)под\s+названием(?=$|\s|[«"])/i.test(tag) || /(?:^|\s)работы\s+художни(?:ка|цы)(?=$|\s)/i.test(tag) || /^фасад\s+здания(?=$|\s)/i.test(tag) || /(?:^|\s)в\s+стране\s+[А-ЯЁ]/i.test(tag) || /^экспонат\s+музея(?=$|\s)/i.test(tag) || /^детская\s+фотография(?=$|\s)/i.test(tag) || /(?:^|\s)(?:аверс|реверс|оборотная\s+сторона)(?=$|\s|[.,])/i.test(tag) || /(?:^|\s)(?:фрагмент|часть)\s+картин/i.test(tag) || /(?:^|\s)бывший\s+(?:президент|министр|губернатор)(?=$|\s)/i.test(tag)) {
+      issues.push({ code: "СИ/НТ", level: "err", msg: `Слово-паразит / запрещённый шаблон в «${tag}»`, fix: "Убери слова-паразиты («под названием», «работы художника», «фасад здания», «в стране...», «экспонат музея», «аверс/реверс», «фрагмент», «бывший»)." });
+    }
+    if (/^(?:руин[аы]|разрушенн\S+|разбит\S+)\s+(?:церкв|храм|собор|здани|усадьб|завод|монастыр)/i.test(tag)) {
+      issues.push({ code: "НТ", level: "err", msg: `Слово «руины/разрушенная» перед зданием в «${tag}»`, fix: "Убери «руины/разрушенная» — пиши только официальное название ОКН и локацию." });
+    }
+    if (/^(?:картин[аы]|фреск[аи])(?:\s|$)/i.test(tag) && !/[«"][^«"]{2,}[»"]/.test(tag)) {
+      issues.push({ code: "КК/НТ", level: "err", msg: `Голая «картина/фреска» без названия в кавычках: «${tag}»`, fix: "Добавь подтверждённое название в кавычках «...» (если фрески на фоне не определяются — убери голый тег «фрески»)." });
+    }
+    if (/^(?:растение\s+)?папоротник(?:и)?$/i.test(tag)) {
+      issues.push({ code: "КК", level: "err", msg: `Папоротник без вида: «${tag}»`, fix: "Укажи конкретный подтверждённый вид (напр. «Папоротник орляк обыкновенный»)." });
+    }
+    if (/(?:кладк[аи]\s+яиц|кокон(?:ы)?|куколк[аи]|гн[её]зд[оа]\s+насеком|осин[оы][ея]\s+гн[её]зд)/i.test(tag)) {
+      issues.push({ code: "БТ", level: "err", msg: `Непринимаемый объект насекомых: «${tag}»`, fix: "Кладки яиц, гнёзда, коконы и куколок не берём — убери тег (или Битое -> Нет КК)." });
+    }
+    if (/^животное\s+/i.test(tag) || /^насекомое\s+(?:бабочк|жук|комар|мух|стрекоз|пчел|шмел|ос[аы]|мурав|кузнечик|паук|улитк)/i.test(tag)) {
+      issues.push({ code: "НТ", level: "err", msg: `Лишнее родовое слово «животное/насекомое» в «${tag}»`, fix: "Убери слово «животное» перед видом, а «насекомое» не пиши, если класс уже в названии (или это паук/улитка)." });
+    }
+    if (/^(?:гриб\s+белый\s+гриб|площадь\s+красная\s+площадь|жук\s+жук-олень|шапка\s+шапка-ушанка|икона\s+\S+\s+икона)/i.test(tag)) {
+      issues.push({ code: "НТ", level: "err", msg: `Тавтология родового слова в «${tag}»`, fix: "Не дублируй слово «гриб», «площадь», «жук», «шапка» или «икона» дважды в одном теге." });
+    }
+    if (/(?:^|\s)(?:Мытищах|Вязниках|Рогачах|Сушигорицах)(?=$|[\s.,])/.test(tag)) {
+      issues.push({ code: "НТ", level: "err", msg: `Неверное склонение топонима во мн. числе в «${tag}»`, fix: "Топонимы во мн. ч. с родовым словом не склоняются: «в городе Мытищи», «в городе Вязники», «в селе Рогачи»." });
+    }
+    if (/в\s+городе\s+(Брянске|Калининграде|Владимире|Воронеже|Смоленске|Туле|Калуге|Рязани|Твери|Ярославле|Курске|Тамбове|Пскове|Орле|Липецке|Пензе|Кирове|Перми|Самаре|Саратове|Волгограде|Астрахани|Тюмени|Омске|Новосибирске|Томске|Кемерово|Иркутске|Челябинске|Екатеринбурге)\s+[А-ЯЁ][а-яё]+(?:ой|ской)\s+области/i.test(tag)) {
+      issues.push({ code: "СИ", level: "warn", msg: `Дублирование области у областного центра в «${tag}»`, fix: "К крупным и областным городам область дописывать не нужно (достаточно «в городе ...»)." });
+    }
+  });
+
+  const hasColorVest = tags.some(l => /^(?:белое|золотое|красное|голубое|зел[её]ное|фиолетовое|багряное|ч[её]рное)\s+богослужебное\s+облачение$/i.test(l));
+  const hasDetailVest = tags.some(l => /(?:^|[\s,;])(?:фелонь|саккос|епитрахиль|омофор|стихарь|орарь)(?:$|[\s,;])/i.test(l));
+  if (hasColorVest && hasDetailVest) {
+    issues.push({ code: "НТ", level: "err", msg: "Тавтология облачений: указаны и детали риз, и отдельный тег цвета облачения", fix: "Впиши цвет в корневой тег (напр. «голубое богослужебное облачение православного иеромонаха, ряса, фелонь») либо на общем плане оставь только цвет." });
+  }
+
+  return { empty: false, issues, tags };
+}
+
+const state = {
+  cat: "all",
+  verdict: "all",
+  query: ""
+};
+
+const elSearch = document.getElementById("searchInput");
+const elClear = document.getElementById("searchClear");
+const elKbd = document.getElementById("searchKbd");
+const elCatTabs = document.getElementById("catTabs");
+const elVerdicts = document.getElementById("verdictFilters");
+const elGrid = document.getElementById("cardsGrid");
+const elStatus = document.getElementById("statusText");
+const elLintInput = document.getElementById("lintInput");
+const elLintResults = document.getElementById("lintResults");
+const elLinterPanel = document.getElementById("linterPanel");
+const elTablesPanel = document.getElementById("tablesPanel");
+const elToast = document.getElementById("toast");
+
+function showToast(msg) {
+  elToast.textContent = msg;
+  elToast.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => elToast.classList.remove("show"), 1500);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function cardMatchesQuery(card, q) {
+  if (!q) return true;
+  const hay = normSearch([card.title, card.keywords, card.rule, ...card.good, ...(card.bad || []), card.source, card.brokenReason || ""].join(" "));
+  return q.split(" ").filter(Boolean).every(tok => hay.includes(tok));
+}
+
+function renderTabs(filteredByVerdictAndQuery) {
+  const counts = {};
+  CATEGORIES.forEach(c => { counts[c.id] = 0; });
+  filteredByVerdictAndQuery.forEach(c => {
+    counts.all++;
+    counts[c.cat] = (counts[c.cat] || 0) + 1;
+  });
+
+  elCatTabs.innerHTML = CATEGORIES.map(c => {
+    const active = state.cat === c.id ? " active" : "";
+    return `<button class="ctab${active}" data-cat="${c.id}" type="button">${escapeHtml(c.name)} <span class="cnt">${counts[c.id] || 0}</span></button>`;
+  }).join("");
+}
+
+const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c.name]));
+const VERDICT_TEXT = { take: "🟢 БЕРЁМ", broken: "🔴 БИТОЕ", nuance: "🟡 НЮАНС" };
+
+function render() {
+  const q = normSearch(state.query);
+  elClear.style.display = q ? "inline-block" : "none";
+  elKbd.style.display = q ? "none" : "inline-block";
+
+  const preCat = ALL_CARDS.filter(c => (state.verdict === "all" || c.verdict === state.verdict) && cardMatchesQuery(c, q));
+  renderTabs(preCat);
+
+  const visible = preCat.filter(c => state.cat === "all" || c.cat === state.cat);
+  elStatus.textContent = `Показано правил: ${visible.length} из ${ALL_CARDS.length}`;
+
+  if (!visible.length) {
+    elGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Ничего не найдено по запросу «${escapeHtml(state.query)}». Попробуй другое слово или сбрось фильтр.</div>`;
+    return;
+  }
+
+  elGrid.innerHTML = visible.map(c => {
+    const reasonBadge = c.brokenReason ? `<span class="rbadge">${escapeHtml(c.brokenReason)}</span>` : "";
+    const goodHtml = c.good.map(g =>
+      `<div class="ex good" data-copy="${escapeHtml(g)}" title="Кликни, чтобы скопировать"><span>✅ ${escapeHtml(g)}</span><span class="copy-hint">коп.</span></div>`
+    ).join("");
+    const badHtml = (c.bad || []).map(b =>
+      `<div class="ex bad"><span>❌ ${escapeHtml(b)}</span></div>`
+    ).join("");
+
+    return `<article class="card ${c.verdict}">
+      <div class="card-head">
+        <div>
+          <div class="cat-label">${escapeHtml(CAT_MAP[c.cat] || c.cat)}</div>
+          <div class="card-title">${escapeHtml(c.title)}</div>
+        </div>
+        <div class="badges">
+          ${reasonBadge}
+          <span class="vbadge ${c.verdict}">${VERDICT_TEXT[c.verdict]}</span>
+        </div>
+      </div>
+      <div class="card-rule">${escapeHtml(c.rule)}</div>
+      <div class="examples">${goodHtml}${badHtml}</div>
+      <div class="card-src">${escapeHtml(c.source)}</div>
+    </article>`;
+  }).join("");
+}
+
+function renderLinter() {
+  const res = checkTags(elLintInput.value);
+  if (res.empty) {
+    elLintResults.innerHTML = "";
+    return;
+  }
+  if (!res.issues.length) {
+    elLintResults.innerHTML = `<div class="lint-ok">✅ Явных ошибок синтаксиса/СИ/КК не найдено (проверено тегов: ${res.tags.length}).</div>`;
+    return;
+  }
+  elLintResults.innerHTML = res.issues.map(it => {
+    const cls = it.level === "warn" ? " warn" : "";
+    return `<div class="lint-item${cls}">
+      <span class="err-code">${escapeHtml(it.code)}</span>
+      <div>
+        <div><b>${escapeHtml(it.msg)}</b></div>
+        <div class="lint-fix">${escapeHtml(it.fix)}</div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+elSearch.addEventListener("input", () => { state.query = elSearch.value; render(); });
+elClear.addEventListener("click", () => { elSearch.value = ""; state.query = ""; render(); elSearch.focus(); });
+
+elVerdicts.addEventListener("click", e => {
+  const btn = e.target.closest("[data-v]");
+  if (!btn) return;
+  state.verdict = btn.dataset.v;
+  elVerdicts.querySelectorAll(".vbtn").forEach(b => b.classList.toggle("active", b === btn));
+  render();
+});
+
+elCatTabs.addEventListener("click", e => {
+  const btn = e.target.closest("[data-cat]");
+  if (!btn) return;
+  state.cat = btn.dataset.cat;
+  render();
+});
+
+elGrid.addEventListener("click", e => {
+  const ex = e.target.closest(".ex.good[data-copy]");
+  if (!ex) return;
+  const val = ex.dataset.copy;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(val).then(() => showToast("Скопировано в буфер!"));
+  } else {
+    elLintInput.value = val;
+    renderLinter();
+    showToast("Вставлено в чекер");
+  }
+});
+
+document.getElementById("btnToggleLinter").addEventListener("click", function () {
+  const open = elLinterPanel.classList.toggle("open");
+  this.classList.toggle("active", open);
+});
+document.getElementById("btnToggleTables").addEventListener("click", function () {
+  const open = elTablesPanel.classList.toggle("open");
+  this.classList.toggle("active", open);
+});
+document.getElementById("btnCloseTables").addEventListener("click", () => {
+  elTablesPanel.classList.remove("open");
+  document.getElementById("btnToggleTables").classList.remove("active");
+});
+
+const SAMPLES = {
+  clean: "Интерьер Успенского собора в городе Владимире, иконостас, фреска «Страшный суд» Андрея Рублёва в Успенском соборе в городе Владимире, тепловоз 2ТЭ10МК, фирменное оформление компании «РЖД»",
+  dirty1: "советский тепловоз 2ТЭ10МК-3553, Традиционное блюдо русской кухни борщ, Церковь в г. Мытищах, Здание в городе Брянске Брянской области",
+  dirty2: "Дореволюционная открытка, Фрески, папоротник, руины церкви Рождества Христова, животное медведь, голубое богослужебное облачение, фелонь."
+};
+document.querySelectorAll("[data-sample]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    elLintInput.value = SAMPLES[btn.dataset.sample];
+    renderLinter();
+  });
+});
+document.getElementById("btnLintClear").addEventListener("click", () => { elLintInput.value = ""; renderLinter(); });
+document.getElementById("btnLintCopy").addEventListener("click", () => {
+  if (!elLintInput.value.trim()) return;
+  navigator.clipboard?.writeText(elLintInput.value.trim()).then(() => showToast("Строка скопирована!"));
+});
+elLintInput.addEventListener("input", renderLinter);
+
+const btnTheme = document.getElementById("btnTheme");
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  btnTheme.textContent = t === "light" ? "🌙 Тёмная" : "☀️ Светлая";
+  try { localStorage.setItem("rkk_theme", t); } catch {}
+}
+btnTheme.addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme") || "dark";
+  applyTheme(cur === "dark" ? "light" : "dark");
+});
+try {
+  const saved = localStorage.getItem("rkk_theme");
+  if (saved === "light" || saved === "dark") applyTheme(saved);
+} catch {}
+
+document.addEventListener("keydown", e => {
+  if ((e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
+    e.preventDefault();
+    elSearch.focus();
+    elSearch.select();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
