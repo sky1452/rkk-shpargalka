@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TagMe РКК · Шпаргалка и чекер тегов (14.12.2026)</title>
-<meta name="description" content="Актуальный справочник и чекер тегов по проекту TagMe РКК: 139 правил, автоисправление, подсказки, словари, избранное и история проверок.">
+<title>TagMe РКК · Шпаргалка и чекер тегов (обновлено 15.12.2026 01:48 МСК)</title>
+<meta name="description" content="Справочник и чекер тегов по проекту TagMe РКК: 139 правил, автоисправление, подсказки, словари, избранное и история проверок. Обновлено 15.12.2026 01:48 МСК.">
 <meta property="og:title" content="TagMe РКК · Шпаргалка и чекер тегов">
-<meta property="og:description" content="139 актуальных правил РКК (до 14.12.2026), автофикс тегов, кликабельные подсказки, подсветка ошибок и словари.">
+<meta property="og:description" content="139 правил РКК (обновлено 15.12.2026 01:48 МСК), автофикс тегов, «Может быть», подсветка ошибок и словари.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -122,10 +122,33 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
   border-bottom: 1px solid var(--border-strong);
   box-shadow: var(--shadow);
 }
+.top-notice {
+  background: var(--bg-input);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.top-notice-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 5px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tg-link {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-decoration: none;
+}
+.tg-link:hover { text-decoration: underline; }
 .topbar-inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 10px 16px;
+  padding: 9px 16px 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1036,12 +1059,17 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 </head>
 <body>
 <header class="topbar">
+  <div class="top-notice">
+    <div class="top-notice-inner">
+      <span class="disclaimer-badge">Тщательно проверяйте сами — могут быть ошибки</span>
+      <span>Обратная связь в Telegram: <a class="tg-link" href="https://t.me/sky1452" target="_blank" rel="noopener noreferrer">@sky1452</a></span>
+    </div>
+  </div>
   <div class="topbar-inner">
     <div class="header-row">
       <div class="brand">
         <span class="brand-title">TagMe РКК</span>
-        <span class="brand-meta">139 правил · актуально на 14.12.2026</span>
-        <span class="disclaimer-badge">Тщательно проверяйте сами — могут быть ошибки</span>
+        <span class="brand-meta">139 правил · обновлено 15.12.2026 01:48 МСК</span>
       </div>
       <div class="header-actions">
         <button class="btn active" id="btnToggleLinter" type="button">Чекер</button>
@@ -1133,7 +1161,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 
   <section class="panel" id="tablesPanel">
     <div class="panel-title">
-      <h2 class="panel-heading">Быстрые таблицы сверки · 14.12.2026</h2>
+      <h2 class="panel-heading">Быстрые таблицы сверки · обновлено 15.12.2026 01:48 МСК</h2>
       <button class="btn btn-sm" id="btnCloseTables" type="button">Свернуть</button>
     </div>
     <div class="tables-grid">
