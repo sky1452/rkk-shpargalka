@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>РКК · Шпаргалка и чекер тегов (обновлено 17.12.2026 12:44 МСК)</title>
-<meta name="description" content="Справочник и чекер тегов по проекту РКК: 150 правил, 2246 объектов в быстром поиске, автоисправление, подсказки, словари, избранное и история проверок. Обновлено 17.12.2026 12:44 МСК.">
+<title>РКК · Шпаргалка и чекер тегов (обновлено 17.12.2026 12:48 МСК)</title>
+<meta name="description" content="Справочник и чекер тегов по проекту РКК: 150 правил, 2246 объектов в быстром поиске, автоисправление, подсказки, словари, избранное и история проверок. Обновлено 17.12.2026 12:48 МСК.">
 <meta property="og:title" content="РКК · Шпаргалка и чекер тегов">
-<meta property="og:description" content="150 правил и 2246 объектов РКК (обновлено 17.12.2026 12:44 МСК), автофикс тегов, «Может быть», подсветка ошибок и словари.">
+<meta property="og:description" content="150 правил и 2246 объектов РКК (обновлено 17.12.2026 12:48 МСК), автофикс тегов, «Может быть», подсветка ошибок и словари.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1693,7 +1693,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
     <div class="header-row">
       <div class="brand">
         <span class="brand-title">РКК</span>
-        <span class="brand-meta">150 правил · 2246 объектов · обновлено 17.12.2026 12:44 МСК</span>
+        <span class="brand-meta">150 правил · 2246 объектов · обновлено 17.12.2026 12:48 МСК</span>
       </div>
       <div class="header-actions">
         <button class="btn active" id="btnToggleLinter" type="button">Чекер</button>
@@ -1816,7 +1816,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.91em; }
 
   <section class="panel" id="tablesPanel">
     <div class="panel-title">
-      <h2 class="panel-heading">Быстрые таблицы сверки · обновлено 17.12.2026 12:44 МСК</h2>
+      <h2 class="panel-heading">Быстрые таблицы сверки · обновлено 17.12.2026 12:48 МСК</h2>
       <button class="btn btn-sm" id="btnCloseTables" type="button">Свернуть</button>
     </div>
     <div class="tables-grid">
@@ -9153,7 +9153,7 @@ function searchEntities(rawQuery, opts = {}) {
   }
 
   let usedFuzzy = false;
-  if (scored.length < 4 && qNorm.length >= 4 && qInfo.tokens.length <= 3) {
+  if (scored.length === 0 && qNorm.length >= 4 && qInfo.tokens.length <= 3) {
     const seenIdx = new Set(scored.map(s => s.entity.idx));
     const maxDist = qNorm.length >= 7 ? 2 : 1;
     for (const e of basePool) {
