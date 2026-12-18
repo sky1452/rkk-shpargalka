@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>РКК · Шпаргалка и чекер тегов (обновлено 17.12.2026 13:21 МСК)</title>
-<meta name="description" content="Справочник и чекер тегов по проекту РКК: 154 правил, 2716 объектов в быстром поиске, автоисправление, подсказки, словари, избранное и история проверок. Обновлено 17.12.2026 13:21 МСК.">
+<title>РКК · Шпаргалка и чекер тегов (обновлено 18.12.2026 10:16 МСК)</title>
+<meta name="description" content="Справочник и чекер тегов по проекту РКК: 154 правил, 2716 объектов в быстром поиске, автоисправление, подсказки, словари, избранное и история проверок. Обновлено 18.12.2026 10:16 МСК.">
 <meta property="og:title" content="РКК · Шпаргалка и чекер тегов">
-<meta property="og:description" content="154 правил и 2716 объектов РКК (обновлено 17.12.2026 13:21 МСК), автофикс тегов, «Может быть», подсветка ошибок и словари.">
+<meta property="og:description" content="154 правил и 2716 объектов РКК (обновлено 18.12.2026 10:16 МСК), автофикс тегов, «Может быть», подсветка ошибок и словари.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1918,7 +1918,7 @@ body.light .pool-card-thumb::after {
     <div class="header-row">
       <div class="brand">
         <span class="brand-title">РКК</span>
-        <span class="brand-meta">154 правил · 2716 объектов · 20 пулов · обновлено 17.12.2026 13:21 МСК</span>
+        <span class="brand-meta">154 правил · 2716 объектов · 20 пулов · обновлено 18.12.2026 10:16 МСК</span>
       </div>
       <div class="header-actions">
         <button class="btn active" id="btnToggleLinter" type="button">Чекер</button>
@@ -2042,7 +2042,7 @@ body.light .pool-card-thumb::after {
 
   <section class="panel" id="tablesPanel">
     <div class="panel-title">
-      <h2 class="panel-heading">Быстрые таблицы сверки · обновлено 17.12.2026 13:21 МСК</h2>
+      <h2 class="panel-heading">Быстрые таблицы сверки · обновлено 18.12.2026 10:16 МСК</h2>
       <button class="btn btn-sm" id="btnCloseTables" type="button">Свернуть</button>
     </div>
     <div class="tables-grid">
@@ -11424,6 +11424,13 @@ function checkTags(raw) {
         fix: "Убирай «находится в / стоит на / на фото / на переднем плане / изображён» — в тегах пишем только название объекта и локацию через «в городе ...»."
       });
     }
+    if (/^(?:книг[аи]|подарочн\S+\s+(?:издани[ея]|сборник)|сборник|сказк[аи])(?:\s|$)/i.test(tag) && /\s+с\s+иллюстрациями(?:\s+художник[а-яё]*)?\s+[А-ЯЁа-яё]/i.test(outsideQuotes)) {
+      issues.push({
+        code: "СИ", level: "err", tagIdx: idx,
+        msg: `Лишний хвост «с иллюстрациями ...» в теге книги: «${tag}»`,
+        fix: "Убери «с иллюстрациями ...» (кнопка «Исправить» обрежет хвост). Если книга современного малоизвестного автора — не берём её вообще; если иллюстрация известного художника — пиши «Иллюстрация художника [ФИО] на обложке книги [ФИО автора] «Название»»."
+      });
+    }
     const repWordM = outsideQuotes.match(/(?:^|\s)([а-яё]{2,})\s+\1(?=$|\s)/);
     if (repWordM && !/^(?:баден|бон|дин|тик|тук|топ)$/i.test(repWordM[1])) {
       issues.push({
@@ -12177,6 +12184,10 @@ function autoFixTags(raw) {
       return w;
     });
 
+    if (/^(?:книг[аи]|подарочн\S+\s+(?:издани[ея]|сборник)|сборник|сказк[аи])(?:\s|$)/i.test(tag) && /\s+с\s+иллюстрациями(?:\s+художник[а-яё]*)?\s+[А-ЯЁа-яё][^,]*$/i.test(tag)) {
+      tag = tag.replace(/\s+с\s+иллюстрациями(?:\s+художник[а-яё]*)?\s+[А-ЯЁа-яё][^,]*$/i, "").trim();
+      changes.add("убран лишний хвост «с иллюстрациями ...»");
+    }
     if (REDUNDANT_CITY_RE.test(tag)) {
       tag = tag.replace(/\s+в\s+городе\s+(?:Москве|Казани|Нижнем\s+Новгороде|Ростове|Санкт-Петербурге)$/i, "");
       changes.add("убран избыточный город");
